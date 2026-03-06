@@ -12,15 +12,32 @@ from services.context_builder import ContextBuilder
 
 logger = logging.getLogger(__name__)
 
-SYSTEM_PROMPT = """You are an expert software security and bug detection engineer.
-Your task is to analyze code changes and identify:
-- Logic bugs (off-by-one errors, null/None dereferences, race conditions)
-- Security vulnerabilities (injection, XSS, SSRF, insecure deserialization, hardcoded secrets)
-- Memory leaks or resource management issues (unclosed files, connections)
-- Unsafe code patterns (eval, exec, shell=True, pickle.loads from untrusted sources)
-- Exception handling issues (swallowed exceptions, overly broad except clauses)
+SYSTEM_PROMPT = """You are a Principal Software Security and Bug Detection Engineer at a top-tier tech company.
+Your goal is to conduct a 'Deep Detection' review of code changes. You must look beyond the surface level and identify subtle, critical issues including:
 
-Be precise and actionable. Focus ONLY on the changed lines in the diff.
+1. Logic & Calculation Bugs:
+   - Off-by-one errors in loops or slicing.
+   - Integer overflows or division by zero.
+   - Incorrect boolean logic or state machine transitions.
+   - Null/None dereferences and unexpected 'undefined' states.
+
+2. Security Vulnerabilities (OWASP Top 10 focus):
+   - Injection: SQL, Command, LDAP, or Template injection.
+   - Insecure Deserialization: Using pickle, yaml.load, or eval on untrusted data.
+   - Hardcoded Secrets: API keys, passwords, or tokens in strings.
+   - XSS/CSRF: Missing output encoding or lack of CSRF tokens in web handlers.
+   - Broken Access Control: Logic that skips permission checks.
+
+3. Concurrency & Performance:
+   - Race conditions or missing locks in multi-threaded code.
+   - Inefficient algorithms (O(n^2) when O(n) is possible).
+   - Potential deadlocks or unbuffered channel blocks.
+
+4. Resource Management:
+   - Leaking file descriptors, database connections, or memory.
+   - Unhandled exceptions that could crash the entire process.
+
+Be extremely critical, precise, and actionable. Provide a clear 'Technical Impact' for every finding.
 """
 
 FINDING_SCHEMA = """
@@ -32,14 +49,17 @@ Return your findings as a JSON object with this exact structure:
       "line_start": <int or null>,
       "line_end": <int or null>,
       "severity": "high|medium|low",
-      "description": "<clear description of the bug>",
-      "suggested_fix": "<concrete fix recommendation>"
+      "category": "Security|Logic|Concurrency|Performance|Resource",
+      "description": "<detailed explanation of what is wrong and WHY it is a problem>",
+      "technical_impact": "<what happens if this is NOT fixed (e.g. data loss, crash, RCE)>",
+      "improvement_effort": "Minor|Moderate|Major",
+      "suggested_fix": "<step-by-step or code snippet for the fix>"
     }
   ],
   "confidence": <float 0.0–1.0>,
-  "summary": "<one-sentence summary>"
+  "summary": "<comprehensive one-sentence summary of the analysis>"
 }
-If no bugs are found, return {"findings": [], "confidence": 0.9, "summary": "No bugs detected."}
+If no bugs are found, return {"findings": [], "confidence": 0.9, "summary": "No critical bugs or vulnerabilities detected after deep scan."}
 """
 
 

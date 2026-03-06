@@ -124,22 +124,51 @@ class ReviewPoster:
             lines.append(f"### {emoji} {title} Issues")
             lines.append("")
             for f in group:
-                lines.append(
-                    f"#### `{f.get('file_path', 'unknown')}`"
-                    + (
-                        f" — Lines {f.get('line_start')}–{f.get('line_end')}"
-                        if f.get("line_start")
-                        else ""
-                    )
-                )
-                lines.append(f"**Type:** `{f.get('issue_type', 'unknown')}` | "
-                             f"**Agent:** `{f.get('agent_name', 'unknown')}` | "
-                             f"**Confidence:** `{f.get('confidence', 0):.0%}`")
+                file_info = f"`{f.get('file_path', 'unknown')}`"
+                if f.get("line_start"):
+                    file_info += f" (L{f.get('line_start')})"
+                
+                lines.append(f"#### {file_info}")
+                
+                # Metadata line
+                meta = []
+                if f.get("category"):
+                    meta.append(f"**Category:** `{f['category']}`")
+                if f.get("rule_name"):
+                    meta.append(f"**Rule:** `{f['rule_name']}`")
+                meta.append(f"**Agent:** `{f.get('agent_name', 'unknown')}`")
+                meta.append(f"**Confidence:** `{f.get('confidence', 0):.0%}`")
+                lines.append(" | ".join(meta))
                 lines.append("")
+
+                # Description
                 lines.append(f.get("description", ""))
+                
+                # Impact/Risk details
+                impact_lines = []
+                if f.get("technical_impact"):
+                    impact_lines.append(f"- **Technical Impact:** {f['technical_impact']}")
+                if f.get("structural_risk"):
+                    impact_lines.append(f"- **Structural Risk:** {f['structural_risk']}")
+                if f.get("churn_risk"):
+                    impact_lines.append(f"- **Churn Risk:** `{f['churn_risk']}`")
+                if f.get("stability_impact"):
+                    impact_lines.append(f"- **Stability Impact:** {f['stability_impact']}")
+                if f.get("improvement_effort"):
+                    impact_lines.append(f"- **Effort to Fix:** `{f['improvement_effort']}`")
+                if f.get("readability_impact"):
+                    impact_lines.append(f"- **Readability Impact:** `{f['readability_impact']}`")
+                
+                if impact_lines:
+                    lines.append("")
+                    lines.extend(impact_lines)
+
+                # Suggested fix
                 if f.get("suggested_fix"):
                     lines.append("")
-                    lines.append(f"> **Suggested fix:** {f['suggested_fix']}")
+                    lines.append(f"#### 🛠️ Suggested Fix")
+                    lines.append(f"{f['suggested_fix']}")
+                
                 lines.append("")
                 lines.append("---")
                 lines.append("")

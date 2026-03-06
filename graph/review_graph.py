@@ -17,6 +17,8 @@ from typing import Annotated, Any, Dict, List, Optional, TypedDict
 
 from langgraph.graph import StateGraph, END
 from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
+from psycopg_pool import AsyncConnectionPool
 
 from app.config import get_settings
 from agents.bug_detector import BugDetectorAgent
@@ -342,19 +344,9 @@ async def output_node(state: GraphState) -> GraphState:
 # Graph construction
 # ──────────────────────────────────────────────────────────────────────────────
 
-def build_review_graph() -> StateGraph:
+def build_review_graph(checkpointer: Any) -> StateGraph:
     """
-    Construct and compile the LangGraph workflow.
-
-    Topology:
-        orchestrator
-            → context_builder
-            → memory
-            → parallel_agents   (single node, internally concurrent)
-            → aggregator
-            → confidence_scorer
-            → output
-            → END
+    Construct the LangGraph workflow with the provided checkpointer.
     """
     graph = StateGraph(GraphState)
 
@@ -375,18 +367,52 @@ def build_review_graph() -> StateGraph:
     graph.add_edge("confidence_scorer", "output")
     graph.add_edge("output", END)
 
-    checkpointer = InMemorySaver()
     return graph.compile(checkpointer=checkpointer)
 
 
-# Singleton compiled graph
+# Singletons for memory & persistent state
 _compiled_graph = None
+_checkpointer = None
+_postgres_pool = None
 
 
-def get_review_graph():
+async def get_checkpointer():
+    """
+    Returns a persistent Postgres checkpointer if USE_DATABASE is true,
+    otherwise returns a volatile InMemorySaver.
+    """
+    global _checkpointer, _postgres_pool
+    if _checkpointer is not None:
+        return _checkpointer
+
+    if settings.USE_DATABASE:
+        try:
+            # Create a dedicated pool for the checkpointer
+            _postgres_pool = AsyncConnectionPool(
+                conninfo=settings.DATABASE_URL, # psycopg works with this URL format too
+                max_size=settings.DB_POOL_SIZE,
+                open=False
+            )
+            await _postgres_pool.open()
+            
+            _checkpointer = AsyncPostgresSaver(_postgres_pool)
+            # Ensure tables (checkpoints) exist
+            await _checkpointer.setup()
+            logger.info("LangGraph checkpointer: Using PostgreSQL (persistent).")
+            return _checkpointer
+        except Exception as exc:
+            logger.error("Failed to init Postgres checkpointer: %s. Falling back to memory.", exc)
+
+    _checkpointer = InMemorySaver()
+    logger.info("LangGraph checkpointer: Using InMemory (volatile).")
+    return _checkpointer
+
+
+async def get_review_graph():
     global _compiled_graph
     if _compiled_graph is None:
-        _compiled_graph = build_review_graph()
+        cp = await get_checkpointer()
+        _compiled_graph = build_review_graph(cp)
         logger.info("LangGraph review workflow compiled.")
     return _compiled_graph
 
@@ -396,7 +422,7 @@ async def run_review_workflow(owner: str, repo: str, pr_number: int) -> GraphSta
     Public entry point.
     Runs the full review workflow and returns the final state.
     """
-    graph = get_review_graph()
+    graph = await get_review_graph()
     initial_state: GraphState = {
         "owner": owner,
         "repo": repo,
@@ -425,5 +451,16 @@ async def run_review_workflow(owner: str, repo: str, pr_number: int) -> GraphSta
     }
 
     config = {"configurable": {"thread_id": f"{owner}/{repo}/pr/{pr_number}"}}
+    # PostgresSaver handles its own transactions
     final_state = await graph.ainvoke(initial_state, config=config)
     return final_state
+
+
+async def close_checkpointer_pool():
+    global _postgres_pool, _checkpointer, _compiled_graph
+    if _postgres_pool is not None:
+        await _postgres_pool.close()
+        logger.info("LangGraph checkpointer pool closed.")
+        _postgres_pool = None
+    _checkpointer = None
+    _compiled_graph = None

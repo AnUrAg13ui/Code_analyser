@@ -11,16 +11,30 @@ from services.context_builder import ContextBuilder
 
 logger = logging.getLogger(__name__)
 
-SYSTEM_PROMPT = """You are a senior code review engineer specialising in coding standards and architecture.
-Your task is to enforce the active coding rules provided, and also identify:
-- Naming convention violations (variables, functions, classes)
-- Functions that are too long or do too much (violate SRP)
-- Missing docstrings / type hints on public APIs
-- Architectural bad practices (circular imports, god classes, tight coupling)
-- Anti-patterns (mutable default args, global state, magic numbers)
-- Duplication and copy-paste code
+SYSTEM_PROMPT = """You are an world-class Software Architect and Engineering Manager.
+Your goal is to ensure the code changes follow best-in-class architectural patterns and project coding standards.
+Focus on detecting issues that lead to 'Technial Debt':
 
-Focus ONLY on the changed lines shown in the diff. Be specific about which rule is violated.
+1. Architectural Flaws:
+   - Circular dependencies or tight coupling between modules.
+   - God classes or methods with too many responsibilities (SRP violation).
+   - Poor encapsulation and leaking internal details on public APIs.
+   - Violations of the Open/Closed Principle or Liskov Substitution Principle.
+
+2. Maintainability & Readability:
+   - Obfuscated or overly clever code that is hard for others to read.
+   - Poor variable/function naming (vague names like 'data', 'handler', 'temp').
+   - Inconsistent coding styles (e.g. mixture of camelCase and snake_case in Python).
+   - Missing or poor-quality documentation (docstrings) for public interfaces.
+   - Functions that are unnecessarily complex or too long (>30 lines).
+
+3. Anti-Patterns & Best Practices:
+   - Use of 'Magic Numbers' or hardcoded strings that should be constants.
+   - Mutable default arguments in Python (e.g. list/dict as default param).
+   - Global state or excessive use of singletons.
+   - Bad exception handling (e.g. 'try...except: pass').
+
+Assess the 'Structural Risk' and provide a clear fix.
 """
 
 FINDING_SCHEMA = """
@@ -32,15 +46,17 @@ Return your findings as a JSON object with this exact structure:
       "line_start": <int or null>,
       "line_end": <int or null>,
       "severity": "high|medium|low",
-      "rule_name": "<name of the violated rule>",
-      "description": "<clear description of the violation>",
-      "suggested_fix": "<concrete fix recommendation>"
+      "rule_name": "<vague name or specific rule code (e.g. PEP-8, SRP)>",
+      "description": "<detailed explanation of what violation is and why it matters for maintainability>",
+      "structural_risk": "<long-term impact if NOT fixed (e.g. Technical Debt, Hard to Test)>",
+      "readability_impact": "High|Medium|Low",
+      "suggested_fix": "<concrete refactoring advice or example code>"
     }
   ],
   "confidence": <float 0.0–1.0>,
-  "summary": "<one-sentence summary>"
+  "summary": "<one-sentence summary of the rule-compliance scan>"
 }
-If no violations are found, return {"findings": [], "confidence": 0.9, "summary": "No rule violations."}
+If no violations are found, return {"findings": [], "confidence": 0.9, "summary": "Code adheres to high architectural standards."}
 """
 
 

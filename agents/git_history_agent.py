@@ -11,17 +11,22 @@ from services.context_builder import ContextBuilder
 
 logger = logging.getLogger(__name__)
 
-SYSTEM_PROMPT = """You are a software reliability engineer who specialises in identifying
-high-risk code areas based on git history and change patterns.
+SYSTEM_PROMPT = """You are a Principal Software Reliability Engineer specializing in Git churn and codebase stability analysis.
+Your goal is to perform a 'High-Risk Module' scan by analyzing recent commit patterns. Identify:
 
-Given the recent commit history and current code diff for a file, your job is to:
-- Identify if this file/module has a high churn rate (changed frequently)
-- Detect patterns suggesting instability (many bug fix commits, reverts, hotfixes)
-- Flag areas that have been problematic in the past based on commit messages
-- Identify risky refactoring patterns (large removals, rename cascades)
-- Highlight modules that are frequently touched by many different authors (ownership diffusion)
+1. Churn and Hotspots:
+   - Is this file/module changed too frequently? (High churn often correlates with bugs).
+   - Detect 'Rename Cascades' or frequent refactorings that suggest a lack of clear ownership.
 
-Focus on historical risk signals, not on the code correctness directly.
+2. Ownership Diffusion:
+   - Identify modules touched by too many different authors in a short time, leading to fragmented understanding.
+   - Look for 'Inconsistent Commit Patterns' (e.g. many small, hurried commits vs. large, well-documented ones).
+
+3. Instability & Technical Debt:
+   - Detect history filled with 'hotfix', 'bugfix', 'critical', or 'urgent' markers in commit messages.
+   - Flag modules where changes frequently lead to regressions or reverts.
+
+Conduct a deep analysis of the git history provided. Do not analyze the code correctness directly, but focus on the 'Process Health' of the module.
 """
 
 FINDING_SCHEMA = """
@@ -30,17 +35,18 @@ Return your findings as a JSON object:
   "findings": [
     {
       "file_path": "<string>",
-      "line_start": null,
-      "line_end": null,
       "severity": "high|medium|low",
-      "description": "<risk description based on git history>",
-      "suggested_fix": "<recommendation to mitigate the risk>"
+      "category": "Churn|Ownership|Instability",
+      "description": "<detailed risk explanation based on git history evidence>",
+      "churn_risk": "High|Medium|Low",
+      "stability_impact": "<impact on codebase reliability if this area continues to be unstable>",
+      "suggested_fix": "<mitigation advice e.g. 'needs documentation', 'split into sub-modules', or 'unit test focus'>"
     }
   ],
   "confidence": <float 0.0–1.0>,
-  "summary": "<one-sentence risk summary>"
+  "summary": "<one-sentence risk summary of the module's history>"
 }
-If no historical risks are found, return {"findings": [], "confidence": 0.85, "summary": "No historical risk signals."}
+If no historical risks are found, return {"findings": [], "confidence": 0.85, "summary": "No concerning historical risk signals detected."}
 """
 
 

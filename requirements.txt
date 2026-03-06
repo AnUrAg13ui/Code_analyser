@@ -9,10 +9,12 @@ python-multipart>=0.0.18
 
 # ── LangGraph / LangChain ───────────────────────────────────
 langgraph>=0.2.60
+langgraph-checkpoint-postgres>=2.0.0
 langchain-core>=0.3.28
 
 # ── Database ─────────────────────────────────────────────────
 asyncpg>=0.30.0
+psycopg[binary]>=3.2.0
 
 # ── HTTP client ──────────────────────────────────────────────
 httpx>=0.28.1

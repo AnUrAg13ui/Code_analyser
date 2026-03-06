@@ -17,8 +17,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.config import get_settings
-from database.db import init_db, close_pool
-from graph.review_graph import run_review_workflow
+from database.db import (
+    init_db, close_pool, get_all_reports, get_report_detail,
+    get_findings_for_pr, get_top_risk_modules, get_overall_stats
+)
+from graph.review_graph import run_review_workflow, close_checkpointer_pool
 from services.github_service import get_github_service
 from utils.deepseek_local_client import get_llm_client
 
@@ -59,6 +62,7 @@ async def lifespan(app: FastAPI):
 
     if settings.USE_DATABASE:
         await close_pool()
+        await close_checkpointer_pool()
     await get_llm_client().close()
     logger.info("Shutdown complete.")
 
@@ -145,10 +149,11 @@ async def github_webhook(
     event_type = x_github_event
     action = payload.get("action", "")
 
-    logger.info("Received GitHub event: %s (action: %s)", event_type, action)
+    logger.info(">>> Received GitHub Webhook: Event='%s', Action='%s'", event_type, action)
 
-    # Only process pull_request opened/synchronize events
+    # Only process pull_request opened/synchronize/reopened events
     if event_type != "pull_request" or action not in ("opened", "synchronize", "reopened"):
+        logger.info(">>> Webhook ignored: %s/%s is not a targeted PR lifecycle event.", event_type, action)
         return JSONResponse(
             status_code=200,
             content={"status": "ignored", "reason": f"Event '{event_type}/{action}' not handled"},
@@ -160,6 +165,7 @@ async def github_webhook(
     repo_full = repo_data.get("full_name", "")  # "owner/repo"
 
     if not pr_number or not repo_full:
+        logger.error(">>> Webhook payload missing critical data: pr_number=%s, repo=%s", pr_number, repo_full)
         raise HTTPException(status_code=422, detail="Missing pr_number or repository")
 
     try:
@@ -203,6 +209,53 @@ async def manual_analyze(
         "status": "accepted",
         "message": f"Analysis started for {owner}/{repo} PR #{pr_number}",
     }
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Dashboard API Endpoints
+# ──────────────────────────────────────────────────────────────────────────────
+
+@app.get("/reports")
+async def list_reports(limit: int = 50):
+    """List recent PR reports."""
+    reports = await get_all_reports(limit=limit)
+    return {"reports": reports}
+
+
+@app.get("/reports/detail")
+async def report_detail(owner: str, repo: str, pr_number: int):
+    """Fetch detail for one PR report."""
+    full_repo = f"{owner}/{repo}"
+    report = await get_report_detail(full_repo, pr_number)
+    if not report:
+        raise HTTPException(status_code=404, detail="Report not found")
+    return report
+
+
+@app.get("/findings")
+async def list_findings(owner: str, repo: str, pr_number: int):
+    """List all individual findings for a PR."""
+    full_repo = f"{owner}/{repo}"
+    findings = await get_findings_for_pr(full_repo, pr_number)
+    return {"findings": findings}
+
+
+@app.get("/stats")
+async def dashboard_stats():
+    """Overall system statistics and high-risk modules."""
+    stats = await get_overall_stats()
+    top_risks = await get_top_risk_modules(limit=5)
+    return {
+        "summary": stats,
+        "top_risks": top_risks
+    }
+
+
+@app.get("/rules")
+async def list_rules(enabled_only: bool = True):
+    """List agent coding rules."""
+    rules = await get_coding_rules(enabled_only=enabled_only)
+    return {"rules": rules}
 
 
 # ──────────────────────────────────────────────────────────────────────────────

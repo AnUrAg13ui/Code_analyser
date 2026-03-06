@@ -149,7 +149,7 @@ async def upsert_module_risk(module_name: str, is_bug: bool = False, is_rule: bo
         await conn.execute(
             """
             INSERT INTO module_risk (module_name, bug_count, rule_count, risk_score, last_issue, updated_at)
-            VALUES ($1, $2, $3, $2 + $3 * 0.5, NOW(), NOW())
+            VALUES ($1, $2::INT, $3::INT, $2::INT + $3::INT * 0.5, NOW(), NOW())
             ON CONFLICT (module_name) DO UPDATE SET
                 bug_count  = module_risk.bug_count  + EXCLUDED.bug_count,
                 rule_count = module_risk.rule_count + EXCLUDED.rule_count,
@@ -203,6 +203,70 @@ async def upsert_pr_report(report: Dict[str, Any]) -> None:
             report["avg_confidence"], report.get("report_markdown"),
             report.get("github_comment_id"),
         )
+
+
+async def get_all_reports(limit: int = 50) -> List[Dict]:
+    """Fetch all PR reports for the dashboard summary."""
+    if not settings.USE_DATABASE:
+        return []
+    async with get_connection() as conn:
+        rows = await conn.fetch(
+            "SELECT * FROM pr_reports ORDER BY created_at DESC LIMIT $1",
+            limit,
+        )
+        return [dict(r) for r in rows]
+
+
+async def get_report_detail(repo: str, pr_number: int) -> Optional[Dict]:
+    """Fetch a single PR report detailed record."""
+    if not settings.USE_DATABASE:
+        return None
+    async with get_connection() as conn:
+        row = await conn.fetchrow(
+            "SELECT * FROM pr_reports WHERE repo = $1 AND pr_number = $2",
+            repo, pr_number,
+        )
+        return dict(row) if row else None
+
+
+async def get_findings_for_pr(repo: str, pr_number: int) -> List[Dict]:
+    """Fetch all individual findings for a specific PR."""
+    if not settings.USE_DATABASE:
+        return []
+    async with get_connection() as conn:
+        rows = await conn.fetch(
+            "SELECT * FROM pr_reviews WHERE repo = $1 AND pr_number = $2 ORDER BY severity DESC, file_path",
+            repo, pr_number,
+        )
+        return [dict(r) for r in rows]
+
+
+async def get_top_risk_modules(limit: int = 10) -> List[Dict]:
+    """Fetch top modules by risk score."""
+    if not settings.USE_DATABASE:
+        return []
+    async with get_connection() as conn:
+        rows = await conn.fetch(
+            "SELECT * FROM module_risk ORDER BY risk_score DESC LIMIT $1",
+            limit,
+        )
+        return [dict(r) for r in rows]
+
+
+async def get_overall_stats() -> Dict[str, Any]:
+    """Calculate high-level stats for the dashboard info cards."""
+    if not settings.USE_DATABASE:
+        return {}
+    async with get_connection() as conn:
+        stats = await conn.fetchrow(
+            """
+            SELECT
+                (SELECT COUNT(*) FROM pr_reports) as total_prs,
+                (SELECT COUNT(*) FROM pr_reviews) as total_findings,
+                (SELECT COUNT(*) FROM module_risk WHERE risk_score > 5) as high_risk_modules
+            """
+        )
+        return dict(stats)
 
 
 async def get_repeated_issues(repo: str, pr_number: int, limit: int = 10) -> List[Dict]:
