@@ -25,13 +25,19 @@ async def get_pool() -> asyncpg.Pool:
     if not settings.USE_DATABASE:
         raise RuntimeError("PostgreSQL is disabled (USE_DATABASE=False)")
     if _pool is None:
-        _pool = await asyncpg.create_pool(
-            dsn=settings.DATABASE_URL,
-            min_size=2,
-            max_size=settings.DB_POOL_SIZE,
-            command_timeout=60,
-        )
-        logger.info("PostgreSQL connection pool created.")
+        try:
+            _pool = await asyncpg.create_pool(
+                dsn=settings.DATABASE_URL,
+                min_size=2,
+                max_size=settings.DB_POOL_SIZE,
+                command_timeout=60,
+            )
+            logger.info("PostgreSQL connection pool created.")
+        except Exception as exc:
+            # Mask potential sensitive info in URL
+            sanitized_url = settings.DATABASE_URL.split("@")[-1] if "@" in settings.DATABASE_URL else settings.DATABASE_URL
+            logger.error("Failed to create PostgreSQL pool for %s: %s", sanitized_url, exc)
+            raise
     return _pool
 
 

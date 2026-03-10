@@ -1,248 +1,100 @@
-# AI Code Analyzer Agent System
+# 🌌 Antigravity AI: The Autonomous Code Auditor
 
-A **production-ready, multi-agent AI system** that automatically reviews GitHub Pull Requests using **FastAPI**, **LangGraph**, **PostgreSQL**, and a **locally hosted DeepSeek Coder model**.
+[![AI Powered](https://img.shields.io/badge/AI-LangGraph%20%2B%20Ollama-blueviolet?style=for-the-badge)](https://langchain-ai.github.io/langgraph/)
+[![Framework](https://img.shields.io/badge/Framework-FastAPI-009688?style=for-the-badge)](https://fastapi.tiangolo.com/)
+[![Frontend](https://img.shields.io/badge/Frontend-Next.js%2015-black?style=for-the-badge)](https://nextjs.org/)
+[![Database](https://img.shields.io/badge/Database-PostgreSQL-336791?style=for-the-badge)](https://www.postgresql.org/)
 
----
-
-## Architecture Overview
-
-```
-GitHub PR Event
-     │
-     ▼
-FastAPI Webhook (/github-webhook)
-     │
-     ▼
-LangGraph Orchestrator
-     │
-     ├─▶ Context Builder Node
-     │       └── Fetches PR files, diffs, AST structure, commit history
-     │
-     ├─▶ PostgreSQL Memory Node
-     │       └── Loads historical findings, module risk, coding rules
-     │
-     ├─▶ Parallel Agent Layer [asyncio.gather]
-     │       ├── Bug Detector          → logic bugs, security vulns
-     │       ├── Rules Checker         → style, naming, architecture
-     │       ├── Git History Analyzer  → commit churn & risk signals
-     │       ├── Past PR Checker       → regression of old issues
-     │       └── Comment Verifier      → stale / inaccurate docs
-     │
-     ├─▶ Aggregator Node
-     │       └── Merges + deduplicates all findings
-     │
-     ├─▶ Confidence Scoring Node
-     │       └── Boosts scores, filters below threshold
-     │
-     └─▶ Output Node
-             ├── Posts Markdown review comment on GitHub PR
-             └── Persists all findings to PostgreSQL
-```
+**Antigravity AI** is an advanced, production-grade autonomous code analysis ecosystem. It integrates multi-agent orchestration via **LangGraph** with local LLM intelligence (**Ollama / DeepSeek**) to provide a private, lightning-fast security and logic auditing layer for your development workflow.
 
 ---
 
-## Tech Stack
+## 🚀 The Proof of Concept (POC) Showreel
 
-| Layer | Technology |
-|-------|-----------|
-| API Framework | FastAPI 0.115 |
-| Agent Orchestration | LangGraph 0.2 |
-| Database | PostgreSQL 16 via asyncpg |
-| LLM | DeepSeek Coder (Ollama / vLLM) |
-| HTTP Client | httpx (async) |
-| Configuration | Pydantic Settings |
-| Containerisation | Docker + Docker Compose |
+Use these scenarios for your presentation to showcase the full range of the system:
 
----
+### 1. ⚡ Automatic PR "Zero-Touch" Audit
+*   **The Scenario**: A developer pushes code to a GitHub PR.
+*   **The Result**: Within seconds, the system verifies the HMAC signature, triggers a background analysis through an **ngrok** tunnel, and posts inline Markdown reviews directly to GitHub.
+*   **Value**: Eliminates human wait time. The "Shift Left" dream realized.
 
-## Project Structure
+### 2. 🛡️ The "Logic Trap" Detection
+*   **The Scenario**: A PR introduces a subtle off-by-one error or a potential SQL injection that static analysis tools miss.
+*   **The Result**: The **Bug Detector Agent** simulates the logic flow and flags the specific line with a high-severity warning and a suggested fix.
+*   **Value**: Prevents critical production outages.
 
-```
-code_analyzer_agent/
-├── app/
-│   ├── main.py              # FastAPI app + webhook endpoint
-│   └── config.py            # Pydantic Settings (env-driven)
-├── agents/
-│   ├── bug_detector.py      # Security & logic bug detection
-│   ├── rules_checker.py     # Coding rules & style enforcement
-│   ├── git_history_agent.py # Commit churn & risk analysis
-│   ├── past_pr_agent.py     # Repeated mistake detection
-│   └── comment_verifier.py  # Documentation accuracy check
-├── graph/
-│   └── review_graph.py      # LangGraph workflow definition
-├── services/
-│   ├── github_service.py    # GitHub REST API client
-│   ├── context_builder.py   # PR diff + AST + commit enrichment
-│   ├── memory_service.py    # PostgreSQL memory layer
-│   └── review_poster.py     # Markdown report + GitHub comment
-├── database/
-│   ├── db.py                # asyncpg pool + CRUD helpers
-│   └── schema.sql           # Tables, indexes, seed rules
-├── utils/
-│   └── deepseek_local_client.py  # Ollama / vLLM HTTP client
-├── requirements.txt
-├── Dockerfile
-├── docker-compose.yml
-└── .env.example
-```
+### 3. 🎯 Multi-Repository "Force Scan"
+*   **The Scenario**: You need to audit an established external repository (e.g., `facebook/react`).
+*   **The Result**: Using the **Dashboard Manual Trigger**, you simply enter the Repo URL and PR number. The system fetches the entire diff context and runs a complete audit on demand.
+*   **Value**: Instant auditing for open-source dependencies or legacy code.
+
+### 4. 🧠 Multi-Agent Collaborative Reasoning
+*   **The Scenario**: Multiple agents (Rules, History, Bug) flag the same file.
+*   **The Result**: The **Confidence Scoring Node** notices the consensus and boosts the report's priority, highlighting it as a "Critical Hotspot" on the Frontend Dashboard.
+*   **Value**: Higher signal, lower noise compared to single-agent systems.
 
 ---
 
-## Quick Start
+## 🛠️ System Architecture
 
-### Prerequisites
-
-- Python 3.12+
-- PostgreSQL 16
-- [Ollama](https://ollama.com/) (or vLLM) with DeepSeek Coder pulled
-- GitHub Personal Access Token (PAT)
-
-### 1. Install DeepSeek Coder locally
-
-```bash
-# Using Ollama
-ollama pull deepseek-coder:6.7b
+```mermaid
+graph TD
+    A[GitHub Event / PR] -->|Webhook| B(FastAPI Backend)
+    B --> C{LangGraph Orchestrator}
+    C --> D[Bug Detector Agent]
+    C --> E[Rules Checker Agent]
+    C --> F[History Analyst Agent]
+    C --> G[Past PR Checker]
+    D & E & F & G --> H{Confidence Scoring}
+    H --> I[Post to GitHub]
+    H --> J[PostgreSQL Persistence]
+    J --> K[Next.js Dashboard UI]
 ```
 
-### 2. Configure environment
+### The Intelligence Agents
+*   **Bug Detector**: Specialized in security flaws and edge-case logic.
+*   **Rules Checker**: Enforces your team's unique architectural and style patterns.
+*   **Git History Agent**: Analyzes churn and predicts reliability issues.
+*   **Past PR Agent**: Remembers historical mistakes to prevent regressions.
 
-```bash
-cd code_analyzer_agent
-cp .env.example .env
-# Edit .env — fill in GITHUB_TOKEN, GITHUB_WEBHOOK_SECRET, DATABASE_URL
-```
+---
 
-### 3a. Run with Docker Compose (recommended)
+## 💻 Tech Stack & Scalability
 
+| Component | Technology | Why it matters |
+|-------|-----------|----------------|
+| **Orchestration** | LangGraph 0.2 | Complexity management & stateful agents |
+| **Intelligence** | DeepSeek-Coder V2 | 87+ programming languages native support |
+| **Backend** | FastAPI | High-speed, async Python performance |
+| **Database** | PostgreSQL | Robust persistence for historical auditing |
+| **Frontend** | Next.js 15 | Premium, responsive "Mission Control" UI |
+
+---
+
+## 🕹️ Quick Start & Setup
+
+### 1. Clone & Launch
 ```bash
 docker-compose up --build
 ```
+*This starts the API, PostgreSQL, and the Ollama model server automatically.*
 
-This starts PostgreSQL, Ollama (pulls the model automatically), and the FastAPI app.
+### 2. Set Environment
+Edit the `.env` file with your `GITHUB_TOKEN` and `GITHUB_WEBHOOK_SECRET`.
 
-### 3b. Run locally (without Docker)
-
+### 3. Webhook Tunneling (For Webhooks)
+Use **ngrok** to expose your local port 8000:
 ```bash
-# Create and activate virtual environment
-python -m venv venv
-.\venv\Scripts\activate          # Windows
-# source venv/bin/activate       # Linux/macOS
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Set PYTHONPATH
-$env:PYTHONPATH = "."            # Windows PowerShell
-# export PYTHONPATH=.            # Linux/macOS
-
-# Start the server
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+ngrok http 8000
 ```
 
----
-
-## GitHub Webhook Setup
-
-1. Go to your repository → **Settings → Webhooks → Add webhook**
-2. Set **Payload URL** to: `https://your-domain.com/github-webhook`
-3. Set **Content type** to `application/json`
-4. Set **Secret** to the value of `GITHUB_WEBHOOK_SECRET` in your `.env`
-5. Select **Pull requests** events
-6. Click **Add webhook**
+### 4. Dashboard Mission Control
+Open [http://localhost:3000](http://localhost:3000) to view real-time telemetry, reports, and trigger force scans.
 
 ---
 
-## API Endpoints
-
-| Method | Path | Description |
-|--------|------|-------------|
-| `POST` | `/github-webhook` | GitHub webhook receiver |
-| `POST` | `/analyze` | Manual PR analysis trigger |
-| `GET` | `/health` | Health check + LLM status |
-| `GET` | `/docs` | Interactive Swagger UI |
-| `GET` | `/` | API info |
-
-### Manual trigger example
-
-```bash
-curl -X POST "http://localhost:8000/analyze?owner=octocat&repo=hello-world&pr_number=42"
-```
+## 🌟 Vision
+**Antigravity AI** is not just a tool; it's a 24/7 guardian of code quality. It turns the "Pull Request" from a manual bottleneck into an autonomous security gate, ensuring that every line of code is audited by the collective intelligence of multiple specialized AI agents.
 
 ---
-
-## Database Schema
-
-### `pr_reviews` — Individual agent findings
-| Column | Type | Description |
-|--------|------|-------------|
-| `id` | BIGSERIAL | Primary key |
-| `repo` | TEXT | `owner/repo` |
-| `pr_number` | INT | PR number |
-| `file_path` | TEXT | Changed file |
-| `issue_type` | TEXT | bug/rule/history/repeat/docs |
-| `severity` | TEXT | high/medium/low |
-| `description` | TEXT | Finding description |
-| `confidence` | FLOAT | Confidence score 0–1 |
-| `agent_name` | TEXT | Which agent found it |
-| `created_at` | TIMESTAMPTZ | Timestamp |
-
-### `module_risk` — Aggregated file risk scores
-### `coding_rules` — Configurable rule catalogue (10 rules seeded)
-### `pr_reports` — Final per-PR report records
-
----
-
-## Configuration Reference
-
-All settings are in `.env` (see [`.env.example`](.env.example)):
-
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `GITHUB_TOKEN` | *(required)* | GitHub PAT |
-| `GITHUB_WEBHOOK_SECRET` | *(required)* | HMAC webhook secret |
-| `DATABASE_URL` | `postgresql://...` | PostgreSQL DSN |
-| `LLM_PROVIDER` | `ollama` | `ollama` or `vllm` |
-| `OLLAMA_MODEL` | `deepseek-coder:6.7b` | Model to use |
-| `CONFIDENCE_THRESHOLD` | `0.65` | Minimum score to surface |
-| `MAX_FILES_PER_PR` | `50` | Max files to analyse |
-| `PARALLEL_AGENT_TIMEOUT` | `180` | Seconds per agent |
-
----
-
-## Confidence Scoring
-
-Each finding receives a composite score:
-
-```
-final_confidence = base_confidence
-                 + severity_bonus   (up to +0.10)
-                 + multi_agent_bonus (+0.10 if >1 agent flagged same file)
-                 + repeat_bonus     (+0.10 if seen in past PRs)
-```
-
-Findings below `CONFIDENCE_THRESHOLD` (default 65%) are silently dropped.
-
----
-
-## Extending the System
-
-### Add a new agent
-
-1. Create `agents/my_agent.py` following the existing pattern
-2. Import and add it to `parallel_agents_node` in `graph/review_graph.py`
-3. Store its result key in `GraphState`
-
-### Add coding rules
-
-Insert rows into `coding_rules` table:
-
-```sql
-INSERT INTO coding_rules (rule_name, rule_description, category, severity)
-VALUES ('my-rule', 'Description of the rule', 'style', 'medium');
-```
-
----
-
-## License
-
-MIT
+**Developed for the next generation of Software Engineering.**

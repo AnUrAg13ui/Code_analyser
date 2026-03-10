@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
 from database.db import bulk_insert_findings, upsert_module_risk, upsert_pr_report
-from services.github_service import GitHubService
+from services.git_provider import GitProvider
 
 logger = logging.getLogger(__name__)
 
@@ -19,8 +19,8 @@ class ReviewPoster:
     GitHub PR comment. Also drives persistence of all findings.
     """
 
-    def __init__(self, github_service: GitHubService):
-        self.gh = github_service
+    def __init__(self, provider: GitProvider):
+        self.gh = provider
 
     async def post_review(
         self,

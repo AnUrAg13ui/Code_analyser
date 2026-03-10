@@ -28,7 +28,7 @@ from agents.past_pr_agent import PastPRAgent
 from agents.comment_verifier import CommentVerifierAgent
 from services.context_builder import ContextBuilder
 from services.memory_service import MemoryService
-from services.github_service import GitHubService
+from services.provider_factory import get_provider
 from services.review_poster import ReviewPoster
 from utils.deepseek_local_client import get_llm_client
 
@@ -42,6 +42,7 @@ settings = get_settings()
 
 class GraphState(TypedDict, total=False):
     # Input
+    provider: str
     owner: str
     repo: str
     pr_number: int
@@ -96,7 +97,9 @@ async def orchestrator_node(state: GraphState) -> GraphState:
 async def context_builder_node(state: GraphState) -> GraphState:
     """Fetch PR files, enriched with diff, AST, and commit history."""
     try:
-        gh = GitHubService()
+        gh = get_provider(state.get("provider", "github"))
+        if not gh:
+            return {**state, "error": f"Provider '{state.get('provider')}' not supported"}
         builder = ContextBuilder(gh)
         pr_ctx = await builder.build(state["owner"], state["repo"], state["pr_number"])
         await gh.close()
@@ -154,10 +157,15 @@ async def _run_agents_parallel(state: GraphState) -> GraphState:
     logger.info("Launching %d agents in parallel for %d files...", 5, len(state.get("file_contexts", [])))
     llm = get_llm_client()
     
-    # Filter out lockfiles and other massive/irrelevant files to save LLM tokens/time
-    SKIPPABLE_NAMES = {"package-lock.json", "yarn.lock", "pnpm-lock.yaml", "poetry.lock", "go.sum"}
+    # Filter out lockfiles, manifests and other noisy/massive files to save LLM tokens/time
+    SKIPPABLE_NAMES = {
+        "package-lock.json", "package.json", 
+        "yarn.lock", "pnpm-lock.yaml", "pnpm-workspace.yaml",
+        "poetry.lock", "pyproject.toml", "pipfile.lock",
+        "go.sum", "go.mod", "composer.lock"
+    }
     original_files = state.get("file_contexts", [])
-    file_contexts = [f for f in original_files if f["file_path"].split("/")[-1] not in SKIPPABLE_NAMES]
+    file_contexts = [f for f in original_files if f["file_path"].split("/")[-1].lower() not in SKIPPABLE_NAMES]
     
     if len(file_contexts) < len(original_files):
         logger.info("Filtered out %d lock/manifest files.", len(original_files) - len(file_contexts))
@@ -294,13 +302,18 @@ async def confidence_scorer_node(state: GraphState) -> GraphState:
         else:
             logger.debug("Filtered finding (conf=%.2f): %s", final_conf, f.get("description", "")[:60])
 
+    if not all_findings:
+        logger.info("Confidence scoring: No findings detected to score.")
+        return {**state, "scored_findings": [], "avg_confidence": 0.0}
+
     avg_conf = (
         sum(f["confidence"] for f in scored) / len(scored) if scored else 0.0
     )
 
+    pass_rate = (len(scored) / len(all_findings)) * 100 if all_findings else 0
     logger.info(
-        "Confidence scoring: %d/%d findings passed threshold %.0f%%",
-        len(scored), len(all_findings), threshold * 100,
+        "Confidence scoring: %d/%d findings passed threshold %.0f%% (Pass Rate: %.1f%%). Avg Confidence: %.1f%%",
+        len(scored), len(all_findings), threshold * 100, pass_rate, avg_conf * 100
     )
 
     return {**state, "scored_findings": scored, "avg_confidence": avg_conf}
@@ -319,7 +332,9 @@ async def output_node(state: GraphState) -> GraphState:
     head_sha = state.get("head_sha", "HEAD")
 
     try:
-        gh = GitHubService()
+        gh = get_provider(state.get("provider", "github"))
+        if not gh:
+            return {**state, "error": f"Provider '{state.get('provider')}' not supported"}
         poster = ReviewPoster(gh)
         comment_id = await poster.post_review(
             owner, repo, pr_number, head_sha, findings, state.get("avg_confidence", 0.0)
@@ -389,8 +404,9 @@ async def get_checkpointer():
         try:
             # Create a dedicated pool for the checkpointer
             _postgres_pool = AsyncConnectionPool(
-                conninfo=settings.DATABASE_URL, # psycopg works with this URL format too
+                conninfo=settings.DATABASE_URL,
                 max_size=settings.DB_POOL_SIZE,
+                kwargs={"autocommit": True},
                 open=False
             )
             await _postgres_pool.open()
@@ -417,13 +433,14 @@ async def get_review_graph():
     return _compiled_graph
 
 
-async def run_review_workflow(owner: str, repo: str, pr_number: int) -> GraphState:
+async def run_review_workflow(owner: str, repo: str, pr_number: int, provider: str = "github") -> GraphState:
     """
     Public entry point.
     Runs the full review workflow and returns the final state.
     """
     graph = await get_review_graph()
     initial_state: GraphState = {
+        "provider": provider,
         "owner": owner,
         "repo": repo,
         "pr_number": pr_number,

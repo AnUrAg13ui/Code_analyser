@@ -15,16 +15,21 @@ share a single _openai_chat() implementation — switching providers is
 purely a configuration change, never a code change.
 """
 
+import asyncio
 import json
 import logging
 from typing import Any, Dict, Optional, Tuple
 
 import httpx
+from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
 
 from app.config import get_settings
 
 logger = logging.getLogger(__name__)
 settings = get_settings()
+
+# Global semaphore to throttle LLM requests
+_llm_semaphore = asyncio.Semaphore(settings.LLM_MAX_CONCURRENCY)
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -165,6 +170,12 @@ class LLMClient:
 
     # ── Single shared implementation ──────────────────────────────
 
+    @retry(
+        stop=stop_after_attempt(3),
+        wait=wait_exponential(multiplier=2, min=4, max=16),
+        retry=retry_if_exception_type((httpx.ConnectError, httpx.TimeoutException, httpx.HTTPStatusError)),
+        reraise=True,
+    )
     async def _openai_chat(self, prompt: str, system: Optional[str]) -> str:
         """
         POST to /chat/completions using the OpenAI message format.
@@ -185,8 +196,12 @@ class LLMClient:
 
         http = await self._get_http()
         try:
-            resp = await http.post(self._chat_url, json=payload)
+            async with _llm_semaphore:
+                resp = await http.post(self._chat_url, json=payload)
             resp.raise_for_status()
+        except httpx.ConnectError as exc:
+            logger.error("Failed to connect to LLM at %s: %s", self._chat_url, exc)
+            raise
         except httpx.TimeoutException:
             logger.error(
                 "LLM request timed out after %ds (provider=%s model=%s)",

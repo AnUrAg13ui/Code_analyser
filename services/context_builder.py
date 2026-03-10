@@ -4,12 +4,13 @@ Includes diff parsing, surrounding code lines, AST awareness, and commit history
 """
 
 import ast
+import asyncio
 import logging
 import textwrap
 from typing import Any, Dict, List, Optional, Tuple
 
 from app.config import get_settings
-from services.github_service import GitHubService
+from services.git_provider import GitProvider
 
 logger = logging.getLogger(__name__)
 settings = get_settings()
@@ -55,8 +56,8 @@ class ContextBuilder:
     retrieves commit history for each changed file.
     """
 
-    def __init__(self, github_service: GitHubService):
-        self.gh = github_service
+    def __init__(self, provider: GitProvider):
+        self.gh = provider
 
     async def build(
         self, owner: str, repo: str, pr_number: int
@@ -73,13 +74,16 @@ class ContextBuilder:
         # 2. Changed files with diffs
         raw_files = await self.gh.get_pr_files(owner, repo, pr_number)
 
-        # 3. Enrich each file
-        enriched_files: List[Dict[str, Any]] = []
-        for raw_file in raw_files:
-            file_ctx = await self._enrich_file(
-                owner, repo, raw_file, head_sha
-            )
-            enriched_files.append(file_ctx)
+        # 3. Enrich files in parallel. Skip tiny/irrelevant changes if many files exist.
+        tasks = [
+            self._enrich_file(owner, repo, f, head_sha) 
+            for f in raw_files
+        ]
+        
+        if not tasks:
+            enriched_files = []
+        else:
+            enriched_files = list(await asyncio.gather(*tasks))
 
         return PRContext(
             repo=f"{owner}/{repo}",
@@ -90,7 +94,6 @@ class ContextBuilder:
             pr_description=pr_description,
             files=enriched_files,
         )
-        print(enriched_files)
 
     # ──────────────────────────────────────────────────────────────
     # Private helpers
@@ -246,5 +249,93 @@ class ContextBuilder:
 
         if file_ctx.get("commit_summary"):
             parts += ["", "### Recent Commit History", file_ctx["commit_summary"]]
+
+        return "\n".join(parts)
+
+    @staticmethod
+    def build_bug_detector_fragment(file_ctx: Dict[str, Any]) -> str:
+        """Context slice for Bug Detector: Full file content + Diff + AST."""
+        parts = [
+            f"## File: {file_ctx['file_path']}",
+            f"Status: {file_ctx['status']} | "
+            f"+{file_ctx['additions']} / -{file_ctx['deletions']} lines",
+            "",
+            "### Diff Patch",
+            "```diff",
+            file_ctx["patch"] or "(no patch available)",
+            "```",
+        ]
+
+        if file_ctx.get("file_content_snippet"):
+            parts += [
+                "",
+                "### Full File Content (Current State)",
+                "```",
+                file_ctx["file_content_snippet"],
+                "```",
+            ]
+
+        if file_ctx.get("ast_summary"):
+            parts += ["", "### AST Structure Signal", file_ctx["ast_summary"]]
+
+        return "\n".join(parts)
+
+    @staticmethod
+    def build_rules_checker_fragment(file_ctx: Dict[str, Any]) -> str:
+        """Context slice for Rules Checker: Diff patch only."""
+        return "\n".join([
+            f"## File: {file_ctx['file_path']}",
+            "### Diff Patch",
+            "```diff",
+            file_ctx["patch"] or "(no patch available)",
+            "```"
+        ])
+
+    @staticmethod
+    def build_git_history_fragment(file_ctx: Dict[str, Any]) -> str:
+        """Context slice for Git Historian: Diff + Commit Log."""
+        parts = [
+            f"## File: {file_ctx['file_path']}",
+            "### Diff Patch",
+            "```diff",
+            file_ctx["patch"] or "(no patch available)",
+            "```"
+        ]
+
+        if file_ctx.get("commit_summary"):
+            parts += ["", "### Recent Commit History", file_ctx["commit_summary"]]
+
+        return "\n".join(parts)
+
+    @staticmethod
+    def build_past_pr_fragment(file_ctx: Dict[str, Any]) -> str:
+        """Context slice for Past PR Checker: Diff patch only (repeated issues provided separately)."""
+        return "\n".join([
+            f"## File: {file_ctx['file_path']}",
+            "### Diff Patch",
+            "```diff",
+            file_ctx["patch"] or "(no patch available)",
+            "```"
+        ])
+
+    @staticmethod
+    def build_comment_verifier_fragment(file_ctx: Dict[str, Any]) -> str:
+        """Context slice for Comment Verifier: Full file content + Diff."""
+        parts = [
+            f"## File: {file_ctx['file_path']}",
+            "### Diff Patch",
+            "```diff",
+            file_ctx["patch"] or "(no patch available)",
+            "```"
+        ]
+
+        if file_ctx.get("file_content_snippet"):
+            parts += [
+                "",
+                "### Current File Content (Current State)",
+                "```",
+                file_ctx["file_content_snippet"],
+                "```",
+            ]
 
         return "\n".join(parts)

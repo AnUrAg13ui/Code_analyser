@@ -20,9 +20,10 @@ function ReportContent() {
 
         async function fetchData() {
             try {
+                const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000';
                 const [reportRes, findingsRes] = await Promise.all([
-                    fetch(`http://127.0.0.1:8000/reports/detail?owner=${owner}&repo=${repo}&pr_number=${pr_number}`),
-                    fetch(`http://127.0.0.1:8000/findings?owner=${owner}&repo=${repo}&pr_number=${pr_number}`)
+                    fetch(`${apiUrl}/reports/detail?owner=${owner}&repo=${repo}&pr_number=${pr_number}`),
+                    fetch(`${apiUrl}/findings?owner=${owner}&repo=${repo}&pr_number=${pr_number}`)
                 ]);
                 const reportData = await reportRes.json();
                 const findingsData = await findingsRes.json();
@@ -45,9 +46,15 @@ function ReportContent() {
             case 'bug_detector': return <ShieldAlert className="text-red-400" size={20} />;
             case 'rules_checker': return <ShieldAlert className="text-yellow-400" size={20} />;
             case 'git_history_agent': return <History className="text-blue-400" size={20} />;
+            case 'past_pr_agent': return <History className="text-purple-400" size={20} />;
             case 'comment_verifier': return <MessageSquare className="text-green-400" size={20} />;
             default: return <Cpu className="text-primary" size={20} />;
         }
+    };
+
+    const formatAgentName = (name: string) => {
+        if (!name) return 'Unknown Agent';
+        return name.split('_').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
     };
 
     const getSeverityColor = (sev: string) => {
@@ -149,7 +156,7 @@ function ReportContent() {
                                         <span className="font-semibold uppercase tracking-widest">Confidence:</span>
                                         <span className="bg-primary/10 text-primary px-2 py-0.5 rounded font-mono font-bold">{Math.round((f.confidence || 0) * 100)}%</span>
                                     </div>
-                                    <div className="text-[10px] text-muted-foreground italic uppercase">Agent: <span className="font-bold">{f.agent_name}</span></div>
+                                    <div className="text-[10px] text-muted-foreground italic uppercase">Agent: <span className="font-bold">{formatAgentName(f.agent_name)}</span></div>
                                 </div>
                             </div>
                         )) : (

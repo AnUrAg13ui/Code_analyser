@@ -19,17 +19,18 @@ from fastapi.responses import JSONResponse
 from app.config import get_settings
 from database.db import (
     init_db, close_pool, get_all_reports, get_report_detail,
-    get_findings_for_pr, get_top_risk_modules, get_overall_stats
+    get_findings_for_pr, get_top_risk_modules, get_overall_stats,
+    get_coding_rules
 )
 from graph.review_graph import run_review_workflow, close_checkpointer_pool
-from services.github_service import get_github_service
+from services.provider_factory import get_provider
 from utils.deepseek_local_client import get_llm_client
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s [%(levelname)s] %(name)s — %(message)s",
-)
+from config.logging_config import setup_logging
+
+setup_logging()
 logger = logging.getLogger(__name__)
+
 settings = get_settings()
 
 
@@ -88,16 +89,41 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# ──────────────────────────────────────────────────────────────────────────────
+# Global Error Handling
+# ──────────────────────────────────────────────────────────────────────────────
+
+@app.exception_handler(Exception)
+async def global_exception_handler(request: Request, exc: Exception):
+    """Catch-all for any unhandled exceptions in the API."""
+    logger.exception("Unhandled error for %s %s: %s", request.method, request.url.path, exc)
+    return JSONResponse(
+        status_code=500,
+        content={
+            "status": "error",
+            "message": "An internal server error occurred.",
+            "detail": str(exc) if settings.DEBUG else "Check server logs for details."
+        }
+    )
+
+@app.exception_handler(HTTPException)
+async def http_exception_handler(request: Request, exc: HTTPException):
+    """Standardize HTTP exception responses."""
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={"status": "error", "message": exc.detail}
+    )
+
 
 # ──────────────────────────────────────────────────────────────────────────────
 # Background task
 # ──────────────────────────────────────────────────────────────────────────────
 
-async def run_analysis_background(owner: str, repo: str, pr_number: int) -> None:
+async def run_analysis_background(owner: str, repo: str, pr_number: int, provider: str = "github") -> None:
     """Runs the full LangGraph workflow in the background."""
     start = time.perf_counter()
     try:
-        state = await run_review_workflow(owner, repo, pr_number)
+        state = await run_review_workflow(owner, repo, pr_number, provider)
         elapsed = time.perf_counter() - start
         if state.get("error"):
             logger.error(
@@ -121,24 +147,31 @@ async def run_analysis_background(owner: str, repo: str, pr_number: int) -> None
 # Webhook endpoint
 # ──────────────────────────────────────────────────────────────────────────────
 
-@app.post("/github-webhook", status_code=202)
-async def github_webhook(
+@app.post("/webhook/{provider}", status_code=202)
+async def generic_webhook(
+    provider: str,
     request: Request,
     background_tasks: BackgroundTasks,
-    x_hub_signature_256: str = Header(default=""),
-    x_github_event: str = Header(default=""),
 ):
     """
-    Receives GitHub webhook events, verifies the HMAC signature,
-    and kicks off the analysis workflow for pull_request events.
+    Receives generic webhook events for any registered Git Provider,
+    verifies the signature, and kicks off the analysis for PR events.
     """
     raw_body = await request.body()
+    
+    # ── Retrieve Provider Plugin ──────────────────────────────────
+    provider_inst = get_provider(provider)
+    if not provider_inst:
+        logger.error(">>> Received webhook for unsupported provider: %s", provider)
+        raise HTTPException(status_code=400, detail=f"Unsupported provider: {provider}")
 
     # ── Signature verification ────────────────────────────────────
-    gh_service = get_github_service()
-    if not gh_service.verify_webhook_signature(raw_body, x_hub_signature_256):
-        logger.warning("Invalid webhook signature — rejecting request.")
-        raise HTTPException(status_code=401, detail="Invalid signature")
+    try:
+        if not await provider_inst.verify_webhook_signature(request, raw_body):
+            logger.warning("Invalid webhook signature for %s — rejecting request.", provider)
+            raise HTTPException(status_code=401, detail="Invalid signature")
+    except Exception as exc:
+        raise HTTPException(status_code=401, detail=f"Signature verification failed: {exc}")
 
     # ── Parse payload ─────────────────────────────────────────────
     try:
@@ -146,45 +179,27 @@ async def github_webhook(
     except json.JSONDecodeError:
         raise HTTPException(status_code=400, detail="Invalid JSON payload")
 
-    event_type = x_github_event
-    action = payload.get("action", "")
-
-    logger.info(">>> Received GitHub Webhook: Event='%s', Action='%s'", event_type, action)
-
-    # Only process pull_request opened/synchronize/reopened events
-    if event_type != "pull_request" or action not in ("opened", "synchronize", "reopened"):
-        logger.info(">>> Webhook ignored: %s/%s is not a targeted PR lifecycle event.", event_type, action)
+    pr_event = provider_inst.parse_webhook_payload(request, payload)
+    
+    if not pr_event:
+        logger.info(">>> Webhook ignored for %s: not a targeted PR lifecycle event.", provider)
         return JSONResponse(
             status_code=200,
-            content={"status": "ignored", "reason": f"Event '{event_type}/{action}' not handled"},
+            content={"status": "ignored", "reason": "Event not handled"},
         )
 
-    pr = payload.get("pull_request", {})
-    pr_number = pr.get("number")
-    repo_data = payload.get("repository", {})
-    repo_full = repo_data.get("full_name", "")  # "owner/repo"
+    logger.info("Queuing analysis for %s/%s PR #%d via %s", pr_event.owner, pr_event.repo, pr_event.pr_number, provider)
 
-    if not pr_number or not repo_full:
-        logger.error(">>> Webhook payload missing critical data: pr_number=%s, repo=%s", pr_number, repo_full)
-        raise HTTPException(status_code=422, detail="Missing pr_number or repository")
-
-    try:
-        owner, repo_name = repo_full.split("/", 1)
-    except ValueError:
-        raise HTTPException(status_code=422, detail=f"Unexpected repo format: {repo_full}")
-
-    logger.info("Queuing analysis for %s PR #%d", repo_full, pr_number)
-
-    # Fire analysis in background — return immediately to GitHub
+    # Fire analysis in background — return immediately to provider
     background_tasks.add_task(
-        run_analysis_background, owner, repo_name, pr_number
+        run_analysis_background, pr_event.owner, pr_event.repo, pr_event.pr_number, provider
     )
 
     return JSONResponse(
         status_code=202,
         content={
             "status": "accepted",
-            "message": f"Analysis started for {repo_full} PR #{pr_number}",
+            "message": f"Analysis started for {pr_event.owner}/{pr_event.repo} PR #{pr_event.pr_number}",
         },
     )
 
@@ -204,7 +219,7 @@ async def manual_analyze(
     Manually trigger analysis for a PR (useful for testing without a webhook).
     """
     logger.info("Manual analysis triggered for %s/%s PR #%d", owner, repo, pr_number)
-    background_tasks.add_task(run_analysis_background, owner, repo, pr_number)
+    background_tasks.add_task(run_analysis_background, owner, repo, pr_number, "github")
     return {
         "status": "accepted",
         "message": f"Analysis started for {owner}/{repo} PR #{pr_number}",

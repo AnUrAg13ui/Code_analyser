@@ -2,37 +2,48 @@ import hmac
 import hashlib
 import json
 import requests
-import os
-from dotenv import load_dotenv
 
-load_dotenv()
+# Configuration
+URL = "http://localhost:8000/webhook/github"
+SECRET = "code_analyzer_secret"
 
-SECRET = os.getenv("GITHUB_WEBHOOK_SECRET", "code_analyzer_secret")
-URL = "http://127.0.0.1:8000/github-webhook"
-
+# Payload to simulate a PR opened event
 payload = {
     "action": "opened",
     "pull_request": {
-        "number": 1,
-        "html_url": "https://github.com/AnUrAg13ui/anurag_portfolio/pull/1",
-        "head": {"sha": "mock-sha"}
+        "number": 58,
+        "title": "Deep Analysis Test",
+        "user": {"login": "soumyajit4419"},
+        "head": {"sha": "latest"}
     },
     "repository": {
-        "full_name": "AnUrAg13ui/anurag_portfolio"
+        "full_name": "soumyajit4419/Portfolio",
+        "name": "Portfolio",
+        "owner": {"login": "soumyajit4419"}
     }
 }
 
-body = json.dumps(payload).encode()
-signature = hmac.new(SECRET.encode(), body, hashlib.sha256).hexdigest()
+body = json.dumps(payload)
+
+# Calculate HMAC signature
+signature = hmac.new(
+    SECRET.encode(),
+    body.encode(),
+    hashlib.sha256
+).hexdigest()
 
 headers = {
+    "Content-Type": "application/json",
     "X-GitHub-Event": "pull_request",
-    "X-Hub-Signature-256": f"sha256={signature}",
-    "Content-Type": "application/json"
+    "X-Hub-Signature-256": f"sha256={signature}"
 }
 
-print(f"Sending mock PR webhook to {URL}...")
-response = requests.post(URL, data=body, headers=headers)
+print(f"Sending webhook to {URL}...")
+resp = requests.post(URL, data=body, headers=headers)
 
-print(f"Status: {response.status_code}")
-print(f"Response: {response.json()}")
+if resp.status_code == 202:
+    print("✅ Webhook accepted!")
+    print(resp.json())
+else:
+    print(f"❌ Webhook failed with status {resp.status_code}")
+    print(resp.text)

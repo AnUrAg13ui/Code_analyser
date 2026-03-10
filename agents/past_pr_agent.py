@@ -4,44 +4,15 @@ Detects repeated mistakes that were flagged in earlier pull requests.
 Uses historical findings from PostgreSQL as primary signal.
 """
 
+import asyncio
 import logging
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Tuple
 
 from utils.deepseek_local_client import LLMClient
 from services.context_builder import ContextBuilder
+from config.prompts.past_pr import SYSTEM_PROMPT, FINDING_SCHEMA
 
 logger = logging.getLogger(__name__)
-
-SYSTEM_PROMPT = """You are a code review engineer with a long institutional memory.
-You have access to a list of issues that were previously flagged in past pull requests.
-
-Your task is to:
-- Identify if the current code changes repeat patterns that were flagged before
-- Detect if previously-fixed bugs have regressed
-- Flag recurring style violations that were noted in prior reviews
-- Highlight whether the developer is making the same class of mistakes repeatedly
-
-Be empathetic but firm. Note which past issue each current finding is related to.
-"""
-
-FINDING_SCHEMA = """
-Return your findings as a JSON object:
-{
-  "findings": [
-    {
-      "file_path": "<string>",
-      "line_start": <int or null>,
-      "line_end": <int or null>,
-      "severity": "high|medium|low",
-      "description": "<description of the repeated issue and reference to past occurrence>",
-      "suggested_fix": "<how to fix it, with reference to prior resolution>"
-    }
-  ],
-  "confidence": <float 0.0–1.0>,
-  "summary": "<one-sentence summary>"
-}
-If no repeated issues are detected, return {"findings": [], "confidence": 0.85, "summary": "No repeated patterns detected."}
-"""
 
 
 class PastPRAgent:
@@ -81,9 +52,9 @@ class PastPRAgent:
         total_confidence = 0.0
         analyzed = 0
 
-        for file_ctx in file_contexts:
+        async def analyze_file(file_ctx: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], float]:
             if file_ctx.get("status") == "removed":
-                continue
+                return [], 0.0
 
             # Filter repeated issues relevant to this file
             relevant = [
@@ -105,15 +76,20 @@ class PastPRAgent:
                     f["agent_name"] = self.AGENT_NAME
                     f["issue_type"] = self.ISSUE_TYPE
                     f["confidence"] = confidence
-                    all_findings.append(f)
+                
+                return findings, confidence
+            except Exception as exc:
+                logger.exception("PastPRAgent failed on %s: %s", file_ctx["file_path"], exc)
+                return [], 0.0
 
+        tasks = [analyze_file(ctx) for ctx in file_contexts]
+        results = await asyncio.gather(*tasks)
+
+        for findings, confidence in results:
+            if findings or confidence > 0:
+                all_findings.extend(findings)
                 total_confidence += confidence
                 analyzed += 1
-
-            except Exception as exc:
-                logger.exception(
-                    "PastPRAgent failed on %s: %s", file_ctx["file_path"], exc
-                )
 
         avg_confidence = total_confidence / analyzed if analyzed else 0.0
         return {
@@ -131,7 +107,7 @@ class PastPRAgent:
         memory_context: str,
         repeated_issues: List[Dict],
     ) -> str:
-        code_fragment = ContextBuilder.build_agent_prompt_fragment(file_ctx)
+        code_fragment = ContextBuilder.build_past_pr_fragment(file_ctx)
 
         past_issues_text = "\n".join(
             f"  - [{r['severity'].upper()}] {r['description'][:100]} "

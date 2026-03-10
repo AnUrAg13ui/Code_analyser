@@ -14,7 +14,8 @@ export default function AnalysisTrigger() {
         setLoading(true);
         setMessage('');
         try {
-            const res = await fetch(`http://127.0.0.1:8000/analyze?owner=${owner}&repo=${repo}&pr_number=${pr}`, {
+            const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000';
+            const res = await fetch(`${apiUrl}/analyze?owner=${owner}&repo=${repo}&pr_number=${pr}`, {
                 method: 'POST'
             });
             const data = await res.json();

@@ -23,9 +23,10 @@ export default function Dashboard() {
   useEffect(() => {
     async function fetchData() {
       try {
+        const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000';
         const [statsRes, reportsRes] = await Promise.all([
-          fetch('http://127.0.0.1:8000/stats'),
-          fetch('http://127.0.0.1:8000/reports?limit=5')
+          fetch(`${apiUrl}/stats`),
+          fetch(`${apiUrl}/reports?limit=5`)
         ]);
         const statsData = await statsRes.json();
         const reportsData = await reportsRes.json();

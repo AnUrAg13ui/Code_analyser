@@ -9,15 +9,24 @@ import logging
 from typing import Any, Dict, List, Optional
 
 import httpx
+from fastapi import Request
+from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
 
 from app.config import get_settings
+from services.git_provider import GitProvider, PullRequestEvent
+
 
 logger = logging.getLogger(__name__)
 settings = get_settings()
 
 
-class GitHubService:
-    """Async wrapper around the GitHub REST API."""
+class GitHubService(GitProvider):
+    """Async wrapper around the GitHub REST API, implementing the GitProvider interface."""
+
+    @property
+    def provider_name(self) -> str:
+        return "github"
+
 
     def __init__(self):
         self.base_url = settings.GITHUB_API_BASE
@@ -44,6 +53,12 @@ class GitHubService:
     # PR Data
     # ──────────────────────────────────────────────────────────────
 
+    @retry(
+        stop=stop_after_attempt(3),
+        wait=wait_exponential(multiplier=1, min=2, max=10),
+        retry=retry_if_exception_type(httpx.HTTPStatusError),
+        reraise=True,
+    )
     async def get_pr_files(
         self, owner: str, repo: str, pull_number: int
     ) -> List[Dict[str, Any]]:
@@ -56,19 +71,26 @@ class GitHubService:
         results: List[Dict[str, Any]] = []
         page = 1
 
-        while True:
-            resp = await client.get(url, params={"per_page": 100, "page": page})
-            if resp.status_code == 404:
-                logger.warning("PR %s not found in %s/%s", pull_number, owner, repo)
-                return []
-            resp.raise_for_status()
-            batch = resp.json()
-            if not batch:
-                break
-            results.extend(batch)
-            if len(batch) < 100:
-                break
-            page += 1
+        try:
+            while True:
+                resp = await client.get(url, params={"per_page": 100, "page": page})
+                if resp.status_code == 404:
+                    logger.warning("PR %s not found in %s/%s", pull_number, owner, repo)
+                    return []
+                if resp.status_code == 403 and "rate limit" in resp.text.lower():
+                    logger.error("GitHub API Rate Limit exceeded.")
+                
+                resp.raise_for_status()
+                batch = resp.json()
+                if not batch:
+                    break
+                results.extend(batch)
+                if len(batch) < 100:
+                    break
+                page += 1
+        except httpx.HTTPStatusError as exc:
+            logger.error("GitHub API error %d: %s", exc.response.status_code, exc.response.text)
+            raise
 
         logger.info(
             "Fetched %d changed files for PR #%d in %s/%s",
@@ -188,12 +210,12 @@ class GitHubService:
     # Webhook verification
     # ──────────────────────────────────────────────────────────────
 
-    @staticmethod
-    def verify_webhook_signature(payload_bytes: bytes, signature_header: str) -> bool:
+    async def verify_webhook_signature(self, request: Request, raw_body: bytes) -> bool:
         """
         Verify the X-Hub-Signature-256 HMAC from GitHub.
         Returns True if valid, False otherwise.
         """
+        signature_header = request.headers.get("X-Hub-Signature-256", "")
         secret = settings.GITHUB_WEBHOOK_SECRET
         if not secret:
             logger.warning(
@@ -205,10 +227,41 @@ class GitHubService:
             return False
 
         expected = hmac.new(
-            secret.encode(), payload_bytes, hashlib.sha256
+            secret.encode(), raw_body, hashlib.sha256
         ).hexdigest()
         provided = signature_header[len("sha256="):]
         return hmac.compare_digest(expected, provided)
+
+    def parse_webhook_payload(self, request: Request, payload: Dict[str, Any]) -> Optional[PullRequestEvent]:
+        """
+        Parse GitHub pull_request payloads.
+        """
+        event_type = request.headers.get("x-github-event", "")
+        if event_type != "pull_request":
+            return None
+        
+        action = payload.get("action", "")
+        if action not in ("opened", "synchronize", "reopened"):
+            return None
+
+        pr_data = payload.get("pull_request", {})
+        repo_data = payload.get("repository", {})
+        
+        pr_number = pr_data.get("number")
+        owner = repo_data.get("owner", {}).get("login")
+        repo = repo_data.get("name")
+        head_sha = pr_data.get("head", {}).get("sha", "")
+
+        if not all([pr_number, owner, repo]):
+            return None
+
+        return PullRequestEvent(
+            owner=owner,
+            repo=repo,
+            pr_number=pr_number,
+            action=action,
+            head_sha=head_sha
+        )
 
 
 # Module-level singleton

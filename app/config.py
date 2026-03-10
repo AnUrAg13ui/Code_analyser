@@ -71,12 +71,13 @@ class Settings(BaseSettings):
     LLM_TIMEOUT: int = 120
     LLM_MAX_TOKENS: int = 4096
     LLM_TEMPERATURE: float = 0.1   # low → deterministic code analysis
+    LLM_MAX_CONCURRENCY: int = 3   # simultaneous requests to local provider
 
     # ── Analysis tuning ───────────────────────────────────────────
     CONFIDENCE_THRESHOLD: float = 0.65   # minimum score to surface a finding
     MAX_FILES_PER_PR: int = 50
     MAX_DIFF_LINES: int = 3000
-    PARALLEL_AGENT_TIMEOUT: int = 180    # seconds before cancelling an agent
+    PARALLEL_AGENT_TIMEOUT: int = 600    # seconds before cancelling an agent
 
     # ── Severity weights (used in confidence scoring) ─────────────
     SEVERITY_WEIGHTS: dict = {

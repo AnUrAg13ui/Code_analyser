@@ -1,0 +1,897 @@
+2026-03-09 14:49:25,866 [INFO] uvicorn.error:92 - _serve() - Started server process [11772]
+2026-03-09 14:49:25,868 [INFO] uvicorn.error:48 - startup() - Waiting for application startup.
+2026-03-09 14:49:25,868 [INFO] app.main:43 - lifespan() - Starting AI Code Analyzer Agent v1.0.0
+2026-03-09 14:49:26,056 [INFO] database.db:35 - get_pool() - PostgreSQL connection pool created.
+2026-03-09 14:49:26,453 [INFO] database.db:312 - init_db() - Database schema initialised.
+2026-03-09 14:49:26,454 [INFO] app.main:45 - lifespan() - Database schema ready.
+2026-03-09 14:49:26,455 [INFO] utils.deepseek_local_client:111 - __init__() - LLMClient ready — provider=ollama  model=deepseek-coder:1.3b  endpoint=http://localhost:11434/v1
+2026-03-09 14:49:28,040 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+2026-03-09 14:49:28,043 [INFO] app.main:50 - lifespan() - LLM endpoint reachable ✓  provider=ollama  model=deepseek-coder:1.3b
+2026-03-09 14:49:28,044 [INFO] uvicorn.error:62 - startup() - Application startup complete.
+2026-03-09 14:49:28,045 [INFO] uvicorn.error:224 - _log_started_message() - Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+2026-03-09 14:51:02,106 [INFO] app.main:184 - generic_webhook() - >>> Webhook ignored for github: not a targeted PR lifecycle event.
+2026-03-09 14:51:02,107 [INFO] uvicorn.access:483 - send() - 127.0.0.1:55689 - "POST /webhook/github HTTP/1.1" 200
+2026-03-09 14:51:41,676 [INFO] app.main:184 - generic_webhook() - >>> Webhook ignored for github: not a targeted PR lifecycle event.
+2026-03-09 14:51:41,677 [INFO] uvicorn.access:483 - send() - 127.0.0.1:55720 - "POST /webhook/github HTTP/1.1" 200
+2026-03-09 14:52:18,456 [INFO] app.main:190 - generic_webhook() - Queuing analysis for AnUrAg13ui/anurag_portfolio PR #1 via github
+2026-03-09 14:52:18,458 [INFO] uvicorn.access:483 - send() - 127.0.0.1:51074 - "POST /webhook/github HTTP/1.1" 202
+2026-03-09 14:52:18,475 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:52:18,477 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:52:18,478 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:52:18,478 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:52:18,479 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:52:19,401 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:52:19,432 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:52:19,448 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:52:19,448 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:52:19,493 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:52:21,253 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:52:21,346 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:52:21,393 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:52:21,394 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:52:21,502 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:52:24,928 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:52:25,162 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:52:25,254 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:52:25,270 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:52:25,519 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:52:32,282 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:52:32,765 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:52:32,983 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:52:33,029 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:52:33,526 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:52:46,988 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:52:47,967 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:52:48,435 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:52:48,482 [ERROR] graph.review_graph:415 - get_checkpointer() - Failed to init Postgres checkpointer: couldn't get a connection after 30.00 sec. Falling back to memory.
+2026-03-09 14:52:48,486 [INFO] graph.review_graph:418 - get_checkpointer() - LangGraph checkpointer: Using InMemory (volatile).
+2026-03-09 14:52:48,543 [INFO] graph.review_graph:427 - get_review_graph() - LangGraph review workflow compiled.
+2026-03-09 14:52:48,692 [INFO] graph.review_graph:90 - orchestrator_node() - 🚀 Starting analysis for PR #1 in AnUrAg13ui/anurag_portfolio
+2026-03-09 14:52:48,695 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:52:49,539 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:52:49,614 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/AnUrAg13ui/anurag_portfolio/pulls/1 "HTTP/1.1 200 OK"
+2026-03-09 14:52:50,079 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/AnUrAg13ui/anurag_portfolio/pulls/1/files?per_page=100&page=1 "HTTP/1.1 200 OK"
+2026-03-09 14:52:50,082 [INFO] services.github_service:95 - get_pr_files() - Fetched 2 changed files for PR #1 in AnUrAg13ui/anurag_portfolio
+2026-03-09 14:52:50,411 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/AnUrAg13ui/anurag_portfolio/commits?path=package-lock.json&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 14:52:50,769 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/AnUrAg13ui/anurag_portfolio/commits?path=package.json&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 14:52:50,773 [INFO] graph.review_graph:107 - context_builder_node() - Context built: 2 files for PR #1
+2026-03-09 14:52:50,902 [INFO] graph.review_graph:133 - memory_node() - Memory context loaded: 2 file paths
+2026-03-09 14:52:50,906 [INFO] graph.review_graph:157 - _run_agents_parallel() - Launching 5 agents in parallel for 2 files...
+2026-03-09 14:52:50,906 [INFO] graph.review_graph:171 - _run_agents_parallel() - Filtered out 2 lock/manifest files.
+2026-03-09 14:52:50,907 [INFO] graph.review_graph:184 - safe_run() - Agent starting: bug_detector
+2026-03-09 14:52:50,907 [INFO] agents.bug_detector:48 - analyze() - BugDetectorAgent initiating analysis for 0 files.
+2026-03-09 14:52:50,908 [INFO] graph.review_graph:187 - safe_run() - Agent complete: bug_detector
+2026-03-09 14:52:50,909 [INFO] graph.review_graph:184 - safe_run() - Agent starting: rules_checker
+2026-03-09 14:52:50,909 [INFO] graph.review_graph:187 - safe_run() - Agent complete: rules_checker
+2026-03-09 14:52:50,910 [INFO] graph.review_graph:184 - safe_run() - Agent starting: git_history_agent
+2026-03-09 14:52:50,910 [INFO] graph.review_graph:187 - safe_run() - Agent complete: git_history_agent
+2026-03-09 14:52:50,911 [INFO] graph.review_graph:184 - safe_run() - Agent starting: past_pr_agent
+2026-03-09 14:52:50,911 [INFO] graph.review_graph:187 - safe_run() - Agent complete: past_pr_agent
+2026-03-09 14:52:50,912 [INFO] graph.review_graph:184 - safe_run() - Agent starting: comment_verifier
+2026-03-09 14:52:50,912 [INFO] graph.review_graph:187 - safe_run() - Agent complete: comment_verifier
+2026-03-09 14:52:50,913 [INFO] graph.review_graph:206 - _run_agents_parallel() - Agents done — bugs:0 rules:0 history:0 past:0 docs:0
+2026-03-09 14:52:50,915 [INFO] graph.review_graph:251 - aggregator_node() - Aggregated 0 findings (H=0 M=0 L=0)
+2026-03-09 14:52:50,918 [INFO] graph.review_graph:309 - confidence_scorer_node() - Confidence scoring: 0/0 findings passed threshold 65%
+2026-03-09 14:52:52,084 [INFO] httpx:1740 - _send_single_request() - HTTP Request: POST https://api.github.com/repos/AnUrAg13ui/anurag_portfolio/issues/1/comments "HTTP/1.1 201 Created"
+2026-03-09 14:52:52,087 [INFO] services.github_service:168 - post_pr_comment() - Posted review comment #4022327072 on PR #1
+2026-03-09 14:52:52,321 [INFO] services.review_poster:84 - post_review() - Review posted for PR #1: 0 findings (H=0 M=0 L=0)
+2026-03-09 14:52:52,325 [INFO] graph.review_graph:342 - output_node() - Analysis complete: 0 findings posted as comment #4022327072
+2026-03-09 14:52:52,329 [INFO] app.main:133 - run_analysis_background() - Analysis for AnUrAg13ui/anurag_portfolio PR #1 complete in 33.9s — Analysis complete: 0 findings posted as comment #4022327072
+2026-03-09 14:53:16,381 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:53:18,377 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:53:19,308 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:53:19,695 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:53:21,554 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:54:15,161 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:54:19,186 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:54:21,056 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:54:21,681 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:54:25,578 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:56:12,706 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:56:20,791 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:56:24,555 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:56:25,631 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:56:33,594 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:57:18,484 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:57:18,492 [WARNING] psycopg.pool:741 - _add_connection() - reconnection attempt in pool 'pool-1' failed after 300.0 sec
+2026-03-09 14:57:18,494 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:57:18,495 [WARNING] psycopg.pool:741 - _add_connection() - reconnection attempt in pool 'pool-1' failed after 300.0 sec
+2026-03-09 14:57:18,495 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:57:18,496 [WARNING] psycopg.pool:741 - _add_connection() - reconnection attempt in pool 'pool-1' failed after 300.0 sec
+2026-03-09 14:57:18,496 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:57:18,497 [WARNING] psycopg.pool:741 - _add_connection() - reconnection attempt in pool 'pool-1' failed after 300.0 sec
+2026-03-09 14:57:18,497 [WARNING] psycopg.pool:739 - _add_connection() - error connecting in 'pool-1': Psycopg cannot use the 'ProactorEventLoop' to run in async mode. Please use a compatible event loop, for instance by running 'asyncio.run(..., loop_factory=asyncio.SelectorEventLoop(selectors.SelectSelector()))'
+2026-03-09 14:57:18,497 [WARNING] psycopg.pool:741 - _add_connection() - reconnection attempt in pool 'pool-1' failed after 300.0 sec
+2026-03-09 15:04:57,430 [INFO] uvicorn.error:272 - shutdown() - Shutting down
+2026-03-09 15:04:57,554 [INFO] uvicorn.error:67 - shutdown() - Waiting for application shutdown.
+2026-03-09 15:04:57,571 [INFO] database.db:50 - close_pool() - PostgreSQL connection pool closed.
+2026-03-09 15:04:57,577 [INFO] graph.review_graph:475 - close_checkpointer_pool() - LangGraph checkpointer pool closed.
+2026-03-09 15:04:57,597 [INFO] app.main:67 - lifespan() - Shutdown complete.
+2026-03-09 15:04:57,602 [INFO] uvicorn.error:76 - shutdown() - Application shutdown complete.
+2026-03-09 15:04:57,605 [INFO] uvicorn.error:102 - _serve() - Finished server process [11772]
+2026-03-09 15:08:00,067 [INFO] uvicorn.error:92 - _serve() - Started server process [18608]
+2026-03-09 15:08:00,096 [INFO] uvicorn.error:48 - startup() - Waiting for application startup.
+2026-03-09 15:08:00,097 [INFO] app.main:43 - lifespan() - Starting AI Code Analyzer Agent v1.0.0
+2026-03-09 15:08:00,319 [INFO] database.db:35 - get_pool() - PostgreSQL connection pool created.
+2026-03-09 15:08:00,627 [INFO] database.db:312 - init_db() - Database schema initialised.
+2026-03-09 15:08:00,628 [INFO] app.main:45 - lifespan() - Database schema ready.
+2026-03-09 15:08:00,628 [INFO] utils.deepseek_local_client:111 - __init__() - LLMClient ready — provider=ollama  model=deepseek-coder:1.3b  endpoint=http://localhost:11434/v1
+2026-03-09 15:08:01,401 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+2026-03-09 15:08:01,403 [INFO] app.main:50 - lifespan() - LLM endpoint reachable ✓  provider=ollama  model=deepseek-coder:1.3b
+2026-03-09 15:08:01,403 [INFO] uvicorn.error:62 - startup() - Application startup complete.
+2026-03-09 15:08:14,563 [INFO] uvicorn.error:272 - shutdown() - Shutting down
+2026-03-09 15:08:14,672 [INFO] uvicorn.error:67 - shutdown() - Waiting for application shutdown.
+2026-03-09 15:08:14,686 [INFO] database.db:50 - close_pool() - PostgreSQL connection pool closed.
+2026-03-09 15:08:14,688 [INFO] app.main:67 - lifespan() - Shutdown complete.
+2026-03-09 15:08:14,688 [INFO] uvicorn.error:76 - shutdown() - Application shutdown complete.
+2026-03-09 15:08:14,689 [INFO] uvicorn.error:102 - _serve() - Finished server process [18608]
+2026-03-09 15:08:18,010 [INFO] uvicorn.error:92 - _serve() - Started server process [8252]
+2026-03-09 15:08:18,011 [INFO] uvicorn.error:48 - startup() - Waiting for application startup.
+2026-03-09 15:08:18,012 [INFO] app.main:43 - lifespan() - Starting AI Code Analyzer Agent v1.0.0
+2026-03-09 15:08:18,426 [INFO] database.db:35 - get_pool() - PostgreSQL connection pool created.
+2026-03-09 15:08:18,650 [INFO] database.db:312 - init_db() - Database schema initialised.
+2026-03-09 15:08:18,651 [INFO] app.main:45 - lifespan() - Database schema ready.
+2026-03-09 15:08:18,651 [INFO] utils.deepseek_local_client:111 - __init__() - LLMClient ready — provider=ollama  model=deepseek-coder:1.3b  endpoint=http://localhost:11434/v1
+2026-03-09 15:08:19,431 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+2026-03-09 15:08:19,434 [INFO] app.main:50 - lifespan() - LLM endpoint reachable ✓  provider=ollama  model=deepseek-coder:1.3b
+2026-03-09 15:08:19,434 [INFO] uvicorn.error:62 - startup() - Application startup complete.
+2026-03-09 15:08:35,155 [INFO] app.main:220 - manual_analyze() - Manual analysis triggered for AnUrAg13ui/anurag_portfolio PR #1
+2026-03-09 15:08:35,156 [INFO] uvicorn.access:483 - send() - 127.0.0.1:64184 - "POST /analyze?owner=AnUrAg13ui&repo=anurag_portfolio&pr_number=1 HTTP/1.1" 200
+2026-03-09 15:08:35,369 [INFO] graph.review_graph:412 - get_checkpointer() - LangGraph checkpointer: Using PostgreSQL (persistent).
+2026-03-09 15:08:35,409 [INFO] graph.review_graph:427 - get_review_graph() - LangGraph review workflow compiled.
+2026-03-09 15:08:35,614 [INFO] graph.review_graph:90 - orchestrator_node() - 🚀 Starting analysis for PR #1 in AnUrAg13ui/anurag_portfolio
+2026-03-09 15:08:36,572 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/AnUrAg13ui/anurag_portfolio/pulls/1 "HTTP/1.1 200 OK"
+2026-03-09 15:08:37,022 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/AnUrAg13ui/anurag_portfolio/pulls/1/files?per_page=100&page=1 "HTTP/1.1 200 OK"
+2026-03-09 15:08:37,025 [INFO] services.github_service:95 - get_pr_files() - Fetched 2 changed files for PR #1 in AnUrAg13ui/anurag_portfolio
+2026-03-09 15:08:37,368 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/AnUrAg13ui/anurag_portfolio/commits?path=package-lock.json&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 15:08:37,705 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/AnUrAg13ui/anurag_portfolio/commits?path=package.json&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 15:08:37,708 [INFO] graph.review_graph:107 - context_builder_node() - Context built: 2 files for PR #1
+2026-03-09 15:08:38,005 [INFO] graph.review_graph:133 - memory_node() - Memory context loaded: 2 file paths
+2026-03-09 15:08:38,008 [INFO] graph.review_graph:157 - _run_agents_parallel() - Launching 5 agents in parallel for 2 files...
+2026-03-09 15:08:38,009 [INFO] graph.review_graph:171 - _run_agents_parallel() - Filtered out 2 lock/manifest files.
+2026-03-09 15:08:38,009 [INFO] graph.review_graph:184 - safe_run() - Agent starting: bug_detector
+2026-03-09 15:08:38,010 [INFO] agents.bug_detector:48 - analyze() - BugDetectorAgent initiating analysis for 0 files.
+2026-03-09 15:08:38,010 [INFO] graph.review_graph:187 - safe_run() - Agent complete: bug_detector
+2026-03-09 15:08:38,011 [INFO] graph.review_graph:184 - safe_run() - Agent starting: rules_checker
+2026-03-09 15:08:38,011 [INFO] graph.review_graph:187 - safe_run() - Agent complete: rules_checker
+2026-03-09 15:08:38,012 [INFO] graph.review_graph:184 - safe_run() - Agent starting: git_history_agent
+2026-03-09 15:08:38,012 [INFO] graph.review_graph:187 - safe_run() - Agent complete: git_history_agent
+2026-03-09 15:08:38,013 [INFO] graph.review_graph:184 - safe_run() - Agent starting: past_pr_agent
+2026-03-09 15:08:38,013 [INFO] graph.review_graph:187 - safe_run() - Agent complete: past_pr_agent
+2026-03-09 15:08:38,014 [INFO] graph.review_graph:184 - safe_run() - Agent starting: comment_verifier
+2026-03-09 15:08:38,014 [INFO] graph.review_graph:187 - safe_run() - Agent complete: comment_verifier
+2026-03-09 15:08:38,015 [INFO] graph.review_graph:206 - _run_agents_parallel() - Agents done — bugs:0 rules:0 history:0 past:0 docs:0
+2026-03-09 15:08:38,018 [INFO] graph.review_graph:251 - aggregator_node() - Aggregated 0 findings (H=0 M=0 L=0)
+2026-03-09 15:08:38,021 [INFO] graph.review_graph:309 - confidence_scorer_node() - Confidence scoring: 0/0 findings passed threshold 65%
+2026-03-09 15:08:39,496 [INFO] httpx:1740 - _send_single_request() - HTTP Request: POST https://api.github.com/repos/AnUrAg13ui/anurag_portfolio/issues/1/comments "HTTP/1.1 201 Created"
+2026-03-09 15:08:39,499 [INFO] services.github_service:168 - post_pr_comment() - Posted review comment #4022435644 on PR #1
+2026-03-09 15:08:39,699 [INFO] services.review_poster:84 - post_review() - Review posted for PR #1: 0 findings (H=0 M=0 L=0)
+2026-03-09 15:08:39,700 [INFO] graph.review_graph:342 - output_node() - Analysis complete: 0 findings posted as comment #4022435644
+2026-03-09 15:08:40,083 [INFO] app.main:133 - run_analysis_background() - Analysis for AnUrAg13ui/anurag_portfolio PR #1 complete in 4.9s — Analysis complete: 0 findings posted as comment #4022435644
+2026-03-09 15:12:18,187 [INFO] uvicorn.error:272 - shutdown() - Shutting down
+2026-03-09 15:12:18,298 [INFO] uvicorn.error:67 - shutdown() - Waiting for application shutdown.
+2026-03-09 15:12:18,365 [INFO] database.db:50 - close_pool() - PostgreSQL connection pool closed.
+2026-03-09 15:12:18,387 [INFO] graph.review_graph:475 - close_checkpointer_pool() - LangGraph checkpointer pool closed.
+2026-03-09 15:12:18,408 [INFO] app.main:67 - lifespan() - Shutdown complete.
+2026-03-09 15:12:18,415 [INFO] uvicorn.error:76 - shutdown() - Application shutdown complete.
+2026-03-09 15:12:18,430 [INFO] uvicorn.error:102 - _serve() - Finished server process [8252]
+2026-03-09 15:12:24,355 [INFO] uvicorn.error:92 - _serve() - Started server process [22136]
+2026-03-09 15:12:24,355 [INFO] uvicorn.error:48 - startup() - Waiting for application startup.
+2026-03-09 15:12:24,356 [INFO] app.main:43 - lifespan() - Starting AI Code Analyzer Agent v1.0.0
+2026-03-09 15:12:24,515 [INFO] database.db:35 - get_pool() - PostgreSQL connection pool created.
+2026-03-09 15:12:24,661 [INFO] database.db:312 - init_db() - Database schema initialised.
+2026-03-09 15:12:24,661 [INFO] app.main:45 - lifespan() - Database schema ready.
+2026-03-09 15:12:24,661 [INFO] utils.deepseek_local_client:111 - __init__() - LLMClient ready — provider=ollama  model=deepseek-coder:1.3b  endpoint=http://localhost:11434/v1
+2026-03-09 15:12:25,486 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+2026-03-09 15:12:25,490 [INFO] app.main:50 - lifespan() - LLM endpoint reachable ✓  provider=ollama  model=deepseek-coder:1.3b
+2026-03-09 15:12:25,495 [INFO] uvicorn.error:62 - startup() - Application startup complete.
+2026-03-09 15:13:30,653 [INFO] uvicorn.error:272 - shutdown() - Shutting down
+2026-03-09 15:13:30,760 [INFO] uvicorn.error:67 - shutdown() - Waiting for application shutdown.
+2026-03-09 15:13:30,772 [INFO] database.db:50 - close_pool() - PostgreSQL connection pool closed.
+2026-03-09 15:13:30,775 [INFO] app.main:67 - lifespan() - Shutdown complete.
+2026-03-09 15:13:30,776 [INFO] uvicorn.error:76 - shutdown() - Application shutdown complete.
+2026-03-09 15:13:30,777 [INFO] uvicorn.error:102 - _serve() - Finished server process [22136]
+2026-03-09 15:13:34,245 [INFO] uvicorn.error:92 - _serve() - Started server process [14464]
+2026-03-09 15:13:34,245 [INFO] uvicorn.error:48 - startup() - Waiting for application startup.
+2026-03-09 15:13:34,246 [INFO] app.main:43 - lifespan() - Starting AI Code Analyzer Agent v1.0.0
+2026-03-09 15:13:34,378 [INFO] database.db:35 - get_pool() - PostgreSQL connection pool created.
+2026-03-09 15:13:34,531 [INFO] database.db:312 - init_db() - Database schema initialised.
+2026-03-09 15:13:34,531 [INFO] app.main:45 - lifespan() - Database schema ready.
+2026-03-09 15:13:34,532 [INFO] utils.deepseek_local_client:111 - __init__() - LLMClient ready — provider=ollama  model=deepseek-coder:1.3b  endpoint=http://localhost:11434/v1
+2026-03-09 15:13:35,263 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+2026-03-09 15:13:35,265 [INFO] app.main:50 - lifespan() - LLM endpoint reachable ✓  provider=ollama  model=deepseek-coder:1.3b
+2026-03-09 15:13:35,266 [INFO] uvicorn.error:62 - startup() - Application startup complete.
+2026-03-09 15:14:12,656 [INFO] uvicorn.error:272 - shutdown() - Shutting down
+2026-03-09 15:14:12,764 [INFO] uvicorn.error:67 - shutdown() - Waiting for application shutdown.
+2026-03-09 15:14:12,776 [INFO] database.db:50 - close_pool() - PostgreSQL connection pool closed.
+2026-03-09 15:14:12,779 [INFO] app.main:67 - lifespan() - Shutdown complete.
+2026-03-09 15:14:12,780 [INFO] uvicorn.error:76 - shutdown() - Application shutdown complete.
+2026-03-09 15:14:12,780 [INFO] uvicorn.error:102 - _serve() - Finished server process [14464]
+2026-03-09 15:14:16,098 [INFO] uvicorn.error:92 - _serve() - Started server process [19448]
+2026-03-09 15:14:16,099 [INFO] uvicorn.error:48 - startup() - Waiting for application startup.
+2026-03-09 15:14:16,099 [INFO] app.main:43 - lifespan() - Starting AI Code Analyzer Agent v1.0.0
+2026-03-09 15:14:16,239 [INFO] database.db:35 - get_pool() - PostgreSQL connection pool created.
+2026-03-09 15:14:16,291 [INFO] database.db:312 - init_db() - Database schema initialised.
+2026-03-09 15:14:16,292 [INFO] app.main:45 - lifespan() - Database schema ready.
+2026-03-09 15:14:16,292 [INFO] utils.deepseek_local_client:111 - __init__() - LLMClient ready — provider=ollama  model=deepseek-coder:1.3b  endpoint=http://localhost:11434/v1
+2026-03-09 15:14:17,030 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+2026-03-09 15:14:17,032 [INFO] app.main:50 - lifespan() - LLM endpoint reachable ✓  provider=ollama  model=deepseek-coder:1.3b
+2026-03-09 15:14:17,033 [INFO] uvicorn.error:62 - startup() - Application startup complete.
+2026-03-09 15:15:05,397 [INFO] uvicorn.error:272 - shutdown() - Shutting down
+2026-03-09 15:15:05,506 [INFO] uvicorn.error:67 - shutdown() - Waiting for application shutdown.
+2026-03-09 15:15:05,515 [INFO] database.db:50 - close_pool() - PostgreSQL connection pool closed.
+2026-03-09 15:15:05,517 [INFO] app.main:67 - lifespan() - Shutdown complete.
+2026-03-09 15:15:05,517 [INFO] uvicorn.error:76 - shutdown() - Application shutdown complete.
+2026-03-09 15:15:05,518 [INFO] uvicorn.error:102 - _serve() - Finished server process [19448]
+2026-03-09 15:15:08,606 [INFO] uvicorn.error:92 - _serve() - Started server process [24976]
+2026-03-09 15:15:08,607 [INFO] uvicorn.error:48 - startup() - Waiting for application startup.
+2026-03-09 15:15:08,609 [INFO] app.main:43 - lifespan() - Starting AI Code Analyzer Agent v1.0.0
+2026-03-09 15:15:08,785 [INFO] database.db:35 - get_pool() - PostgreSQL connection pool created.
+2026-03-09 15:15:08,949 [INFO] database.db:312 - init_db() - Database schema initialised.
+2026-03-09 15:15:08,950 [INFO] app.main:45 - lifespan() - Database schema ready.
+2026-03-09 15:15:08,950 [INFO] utils.deepseek_local_client:111 - __init__() - LLMClient ready — provider=ollama  model=deepseek-coder:1.3b  endpoint=http://localhost:11434/v1
+2026-03-09 15:15:09,939 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+2026-03-09 15:15:10,070 [INFO] app.main:50 - lifespan() - LLM endpoint reachable ✓  provider=ollama  model=deepseek-coder:1.3b
+2026-03-09 15:15:10,070 [INFO] uvicorn.error:62 - startup() - Application startup complete.
+2026-03-09 15:35:54,003 [INFO] app.main:220 - manual_analyze() - Manual analysis triggered for AnUrAg13ui/jobnav PR #1
+2026-03-09 15:35:54,033 [INFO] uvicorn.access:483 - send() - 127.0.0.1:56786 - "POST /analyze?owner=AnUrAg13ui&repo=jobnav&pr_number=1 HTTP/1.1" 200
+2026-03-09 15:35:54,552 [INFO] graph.review_graph:412 - get_checkpointer() - LangGraph checkpointer: Using PostgreSQL (persistent).
+2026-03-09 15:35:54,679 [INFO] graph.review_graph:427 - get_review_graph() - LangGraph review workflow compiled.
+2026-03-09 15:35:54,948 [INFO] graph.review_graph:90 - orchestrator_node() - 🚀 Starting analysis for PR #1 in AnUrAg13ui/jobnav
+2026-03-09 15:35:56,221 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/AnUrAg13ui/jobnav/pulls/1 "HTTP/1.1 200 OK"
+2026-03-09 15:35:56,606 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/AnUrAg13ui/jobnav/pulls/1/files?per_page=100&page=1 "HTTP/1.1 200 OK"
+2026-03-09 15:35:56,611 [INFO] services.github_service:95 - get_pr_files() - Fetched 1 changed files for PR #1 in AnUrAg13ui/jobnav
+2026-03-09 15:35:56,943 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/AnUrAg13ui/jobnav/commits?path=Data_Dictionary.md&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 15:35:56,949 [INFO] graph.review_graph:107 - context_builder_node() - Context built: 1 files for PR #1
+2026-03-09 15:35:57,337 [INFO] graph.review_graph:133 - memory_node() - Memory context loaded: 1 file paths
+2026-03-09 15:35:57,344 [INFO] graph.review_graph:157 - _run_agents_parallel() - Launching 5 agents in parallel for 1 files...
+2026-03-09 15:35:57,358 [INFO] graph.review_graph:184 - safe_run() - Agent starting: bug_detector
+2026-03-09 15:35:57,359 [INFO] agents.bug_detector:48 - analyze() - BugDetectorAgent initiating analysis for 1 files.
+2026-03-09 15:35:57,360 [INFO] agents.bug_detector:56 - analyze() - BugDetectorAgent analyzing file: Data_Dictionary.md
+2026-03-09 15:35:57,364 [INFO] graph.review_graph:184 - safe_run() - Agent starting: rules_checker
+2026-03-09 15:35:57,367 [INFO] graph.review_graph:184 - safe_run() - Agent starting: git_history_agent
+2026-03-09 15:35:57,368 [INFO] graph.review_graph:187 - safe_run() - Agent complete: git_history_agent
+2026-03-09 15:35:57,368 [INFO] graph.review_graph:184 - safe_run() - Agent starting: past_pr_agent
+2026-03-09 15:35:57,369 [INFO] graph.review_graph:187 - safe_run() - Agent complete: past_pr_agent
+2026-03-09 15:35:57,369 [INFO] graph.review_graph:184 - safe_run() - Agent starting: comment_verifier
+2026-03-09 15:39:41,667 [INFO] httpx:1740 - _send_single_request() - HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-09 15:39:42,111 [INFO] graph.review_graph:187 - safe_run() - Agent complete: rules_checker
+2026-03-09 15:43:10,644 [INFO] httpx:1740 - _send_single_request() - HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-09 15:43:11,198 [INFO] graph.review_graph:187 - safe_run() - Agent complete: comment_verifier
+2026-03-09 15:45:57,528 [ERROR] graph.review_graph:190 - safe_run() - Agent 'bug_detector' timed out after 600s
+2026-03-09 15:45:57,652 [INFO] graph.review_graph:206 - _run_agents_parallel() - Agents done — bugs:0 rules:0 history:0 past:0 docs:0
+2026-03-09 15:45:57,954 [INFO] graph.review_graph:251 - aggregator_node() - Aggregated 0 findings (H=0 M=0 L=0)
+2026-03-09 15:45:58,039 [INFO] graph.review_graph:309 - confidence_scorer_node() - Confidence scoring: 0/0 findings passed threshold 65%
+2026-03-09 15:46:00,858 [INFO] httpx:1740 - _send_single_request() - HTTP Request: POST https://api.github.com/repos/AnUrAg13ui/jobnav/issues/1/comments "HTTP/1.1 201 Created"
+2026-03-09 15:46:01,125 [INFO] services.github_service:168 - post_pr_comment() - Posted review comment #4022664341 on PR #1
+2026-03-09 15:46:03,048 [INFO] services.review_poster:84 - post_review() - Review posted for PR #1: 0 findings (H=0 M=0 L=0)
+2026-03-09 15:46:03,052 [INFO] graph.review_graph:342 - output_node() - Analysis complete: 0 findings posted as comment #4022664341
+2026-03-09 15:46:03,404 [INFO] app.main:133 - run_analysis_background() - Analysis for AnUrAg13ui/jobnav PR #1 complete in 609.4s — Analysis complete: 0 findings posted as comment #4022664341
+2026-03-09 15:50:07,111 [INFO] uvicorn.error:272 - shutdown() - Shutting down
+2026-03-09 15:50:07,278 [INFO] uvicorn.error:67 - shutdown() - Waiting for application shutdown.
+2026-03-09 15:50:07,831 [INFO] database.db:50 - close_pool() - PostgreSQL connection pool closed.
+2026-03-09 15:50:08,031 [INFO] graph.review_graph:475 - close_checkpointer_pool() - LangGraph checkpointer pool closed.
+2026-03-09 15:50:08,078 [INFO] app.main:67 - lifespan() - Shutdown complete.
+2026-03-09 15:50:08,087 [INFO] uvicorn.error:76 - shutdown() - Application shutdown complete.
+2026-03-09 15:50:08,091 [INFO] uvicorn.error:102 - _serve() - Finished server process [24976]
+2026-03-09 15:50:48,431 [INFO] uvicorn.error:92 - _serve() - Started server process [7056]
+2026-03-09 15:50:48,562 [INFO] uvicorn.error:48 - startup() - Waiting for application startup.
+2026-03-09 15:50:48,564 [INFO] app.main:43 - lifespan() - Starting AI Code Analyzer Agent v1.0.0
+2026-03-09 15:50:49,005 [INFO] database.db:35 - get_pool() - PostgreSQL connection pool created.
+2026-03-09 15:50:49,311 [INFO] database.db:312 - init_db() - Database schema initialised.
+2026-03-09 15:50:49,311 [INFO] app.main:45 - lifespan() - Database schema ready.
+2026-03-09 15:50:49,311 [INFO] utils.deepseek_local_client:111 - __init__() - LLMClient ready — provider=ollama  model=deepseek-coder:1.3b  endpoint=http://localhost:11434/v1
+2026-03-09 15:50:51,090 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+2026-03-09 15:50:51,094 [INFO] app.main:50 - lifespan() - LLM endpoint reachable ✓  provider=ollama  model=deepseek-coder:1.3b
+2026-03-09 15:50:51,095 [INFO] uvicorn.error:62 - startup() - Application startup complete.
+2026-03-09 15:51:16,160 [INFO] uvicorn.access:483 - send() - 127.0.0.1:53281 - "GET /reports?limit=5 HTTP/1.1" 200
+2026-03-09 15:51:16,172 [INFO] uvicorn.access:483 - send() - 127.0.0.1:62251 - "GET /stats HTTP/1.1" 200
+2026-03-09 15:51:56,387 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+2026-03-09 15:51:56,393 [INFO] uvicorn.access:483 - send() - 127.0.0.1:52800 - "GET /health HTTP/1.1" 200
+2026-03-09 15:51:56,410 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+2026-03-09 15:51:56,413 [INFO] uvicorn.access:483 - send() - 127.0.0.1:52800 - "GET /health HTTP/1.1" 200
+2026-03-09 15:51:56,433 [INFO] uvicorn.access:483 - send() - 127.0.0.1:52800 - "GET /reports HTTP/1.1" 200
+2026-03-09 15:51:56,563 [ERROR] app.main:98 - global_exception_handler() - Unhandled error for GET /rules: name 'get_coding_rules' is not defined
+Traceback (most recent call last):
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\starlette\middleware\cors.py", line 95, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\starlette\middleware\cors.py", line 153, in simple_response
+    await self.app(scope, receive, send)
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\fastapi\routing.py", line 130, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\fastapi\routing.py", line 116, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\fastapi\routing.py", line 670, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\fastapi\routing.py", line 324, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\Code_analyser_agent\code_analyzer_agent\app\main.py", line 271, in list_rules
+    rules = await get_coding_rules(enabled_only=enabled_only)
+                  ^^^^^^^^^^^^^^^^
+NameError: name 'get_coding_rules' is not defined
+2026-03-09 15:51:56,656 [INFO] uvicorn.access:483 - send() - 127.0.0.1:52800 - "GET /rules HTTP/1.1" 500
+2026-03-09 15:51:56,657 [ERROR] uvicorn.error:421 - run_asgi() - Exception in ASGI application
+Traceback (most recent call last):
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 416, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\fastapi\applications.py", line 1160, in __call__
+    await super().__call__(scope, receive, send)
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\starlette\applications.py", line 107, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\starlette\middleware\cors.py", line 95, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\starlette\middleware\cors.py", line 153, in simple_response
+    await self.app(scope, receive, send)
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\fastapi\routing.py", line 130, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\fastapi\routing.py", line 116, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\fastapi\routing.py", line 670, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "G:\Code_analyser_agent\code_analyzer_agent\venv\Lib\site-packages\fastapi\routing.py", line 324, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\Code_analyser_agent\code_analyzer_agent\app\main.py", line 271, in list_rules
+    rules = await get_coding_rules(enabled_only=enabled_only)
+                  ^^^^^^^^^^^^^^^^
+NameError: name 'get_coding_rules' is not defined
+2026-03-09 15:56:16,392 [INFO] uvicorn.access:483 - send() - 127.0.0.1:63985 - "GET /reports?limit=5 HTTP/1.1" 200
+2026-03-09 15:56:16,510 [INFO] uvicorn.access:483 - send() - 127.0.0.1:61895 - "GET /stats HTTP/1.1" 200
+2026-03-09 15:56:34,628 [INFO] app.main:220 - manual_analyze() - Manual analysis triggered for soumyajit4419/Portfolio PR #58
+2026-03-09 15:56:34,632 [INFO] uvicorn.access:483 - send() - 127.0.0.1:60175 - "POST /analyze?owner=soumyajit4419&repo=Portfolio&pr_number=58 HTTP/1.1" 200
+2026-03-09 15:56:35,155 [INFO] graph.review_graph:412 - get_checkpointer() - LangGraph checkpointer: Using PostgreSQL (persistent).
+2026-03-09 15:56:35,291 [INFO] graph.review_graph:427 - get_review_graph() - LangGraph review workflow compiled.
+2026-03-09 15:56:35,552 [INFO] graph.review_graph:90 - orchestrator_node() - 🚀 Starting analysis for PR #58 in soumyajit4419/Portfolio
+2026-03-09 15:56:36,767 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/pulls/58 "HTTP/1.1 200 OK"
+2026-03-09 15:56:37,233 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/pulls/58/files?per_page=100&page=1 "HTTP/1.1 200 OK"
+2026-03-09 15:56:37,238 [INFO] services.github_service:95 - get_pr_files() - Fetched 19 changed files for PR #58 in soumyajit4419/Portfolio
+2026-03-09 15:56:37,689 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=public%2Findex.html&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 15:56:37,978 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/App.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 15:56:38,534 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2FApp.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 15:56:38,900 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2FAssets%2FProjects%2Fchatify.png&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 15:56:39,230 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2FAssets%2FResume_cv.pdf&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 15:56:39,573 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2FAssets%2FSoumyajit_Behera-BIT_MESRA.pdf&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 15:56:39,877 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/About/About.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 15:56:40,259 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FAbout%2FAbout.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 15:56:40,581 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/About/AboutCard.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 15:56:40,980 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FAbout%2FAboutCard.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 15:56:41,350 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FAbout%2FGithub.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 15:56:41,722 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FContacts%2Fcontact.jsx&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 15:56:42,019 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/Footer.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 15:56:42,411 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FFooter.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 15:56:42,700 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/Home/Home.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 15:56:43,058 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FHome%2FHome.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 15:56:43,443 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/Home/Type.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 15:56:43,795 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FHome%2FType.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 15:56:44,098 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/Navbar.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 15:56:44,518 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FNavbar.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 15:56:44,802 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/Projects/ProjectCards.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 15:56:45,426 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FProjects%2FProjectCards.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 15:56:45,711 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/Projects/Projects.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 15:56:46,117 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FProjects%2FProjects.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 15:56:46,405 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/Resume/ResumeNew.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 15:56:46,714 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FResume%2FResumeNew.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 15:56:47,063 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2Fskills%2FSkills.jsx&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 15:56:47,357 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/skills/Techstack.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 15:56:48,158 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2Fskills%2FTechstack.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 15:56:48,459 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/skills/Toolstack.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 15:56:48,774 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2Fskills%2FToolstack.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 15:56:48,778 [INFO] graph.review_graph:107 - context_builder_node() - Context built: 19 files for PR #58
+2026-03-09 15:56:49,080 [INFO] graph.review_graph:133 - memory_node() - Memory context loaded: 19 file paths
+2026-03-09 15:56:49,082 [INFO] graph.review_graph:157 - _run_agents_parallel() - Launching 5 agents in parallel for 19 files...
+2026-03-09 15:56:49,100 [INFO] graph.review_graph:184 - safe_run() - Agent starting: bug_detector
+2026-03-09 15:56:49,101 [INFO] agents.bug_detector:48 - analyze() - BugDetectorAgent initiating analysis for 19 files.
+2026-03-09 15:56:49,102 [INFO] agents.bug_detector:56 - analyze() - BugDetectorAgent analyzing file: public/index.html
+2026-03-09 15:56:49,108 [INFO] graph.review_graph:184 - safe_run() - Agent starting: rules_checker
+2026-03-09 15:56:49,111 [INFO] graph.review_graph:184 - safe_run() - Agent starting: git_history_agent
+2026-03-09 15:56:49,113 [INFO] graph.review_graph:184 - safe_run() - Agent starting: past_pr_agent
+2026-03-09 15:56:49,114 [INFO] graph.review_graph:187 - safe_run() - Agent complete: past_pr_agent
+2026-03-09 15:56:49,114 [INFO] graph.review_graph:184 - safe_run() - Agent starting: comment_verifier
+2026-03-09 16:03:25,331 [INFO] httpx:1740 - _send_single_request() - HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-09 16:06:49,263 [ERROR] graph.review_graph:190 - safe_run() - Agent 'bug_detector' timed out after 600s
+2026-03-09 16:06:49,394 [ERROR] graph.review_graph:190 - safe_run() - Agent 'rules_checker' timed out after 600s
+2026-03-09 16:06:49,398 [ERROR] graph.review_graph:190 - safe_run() - Agent 'git_history_agent' timed out after 600s
+2026-03-09 16:06:49,404 [ERROR] graph.review_graph:190 - safe_run() - Agent 'comment_verifier' timed out after 600s
+2026-03-09 16:06:49,410 [INFO] graph.review_graph:206 - _run_agents_parallel() - Agents done — bugs:0 rules:0 history:0 past:0 docs:0
+2026-03-09 16:06:49,788 [INFO] graph.review_graph:251 - aggregator_node() - Aggregated 0 findings (H=0 M=0 L=0)
+2026-03-09 16:06:49,999 [INFO] graph.review_graph:309 - confidence_scorer_node() - Confidence scoring: 0/0 findings passed threshold 65%
+2026-03-09 16:06:59,861 [INFO] httpx:1740 - _send_single_request() - HTTP Request: POST https://api.github.com/repos/soumyajit4419/Portfolio/issues/58/comments "HTTP/1.1 201 Created"
+2026-03-09 16:06:59,886 [INFO] services.github_service:168 - post_pr_comment() - Posted review comment #4022790465 on PR #58
+2026-03-09 16:07:03,054 [INFO] services.review_poster:84 - post_review() - Review posted for PR #58: 0 findings (H=0 M=0 L=0)
+2026-03-09 16:07:03,061 [INFO] graph.review_graph:342 - output_node() - Analysis complete: 0 findings posted as comment #4022790465
+2026-03-09 16:07:03,324 [INFO] app.main:133 - run_analysis_background() - Analysis for soumyajit4419/Portfolio PR #58 complete in 628.7s — Analysis complete: 0 findings posted as comment #4022790465
+2026-03-09 16:11:02,722 [INFO] uvicorn.error:272 - shutdown() - Shutting down
+2026-03-09 16:11:02,910 [INFO] uvicorn.error:67 - shutdown() - Waiting for application shutdown.
+2026-03-09 16:11:03,167 [INFO] database.db:50 - close_pool() - PostgreSQL connection pool closed.
+2026-03-09 16:11:03,228 [INFO] graph.review_graph:475 - close_checkpointer_pool() - LangGraph checkpointer pool closed.
+2026-03-09 16:11:03,292 [INFO] app.main:67 - lifespan() - Shutdown complete.
+2026-03-09 16:11:03,308 [INFO] uvicorn.error:76 - shutdown() - Application shutdown complete.
+2026-03-09 16:11:03,321 [INFO] uvicorn.error:102 - _serve() - Finished server process [7056]
+2026-03-09 16:11:16,807 [INFO] uvicorn.error:92 - _serve() - Started server process [19500]
+2026-03-09 16:11:16,808 [INFO] uvicorn.error:48 - startup() - Waiting for application startup.
+2026-03-09 16:11:16,809 [INFO] app.main:43 - lifespan() - Starting AI Code Analyzer Agent v1.0.0
+2026-03-09 16:11:17,080 [INFO] database.db:35 - get_pool() - PostgreSQL connection pool created.
+2026-03-09 16:11:17,467 [INFO] database.db:312 - init_db() - Database schema initialised.
+2026-03-09 16:11:17,468 [INFO] app.main:45 - lifespan() - Database schema ready.
+2026-03-09 16:11:17,469 [INFO] utils.deepseek_local_client:111 - __init__() - LLMClient ready — provider=ollama  model=deepseek-coder:1.3b  endpoint=http://localhost:11434/v1
+2026-03-09 16:11:18,681 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+2026-03-09 16:11:18,687 [INFO] app.main:50 - lifespan() - LLM endpoint reachable ✓  provider=ollama  model=deepseek-coder:1.3b
+2026-03-09 16:11:18,690 [INFO] uvicorn.error:62 - startup() - Application startup complete.
+2026-03-09 16:15:00,683 [INFO] uvicorn.error:272 - shutdown() - Shutting down
+2026-03-09 16:15:00,849 [INFO] uvicorn.error:67 - shutdown() - Waiting for application shutdown.
+2026-03-09 16:15:01,037 [INFO] database.db:50 - close_pool() - PostgreSQL connection pool closed.
+2026-03-09 16:15:01,083 [INFO] app.main:67 - lifespan() - Shutdown complete.
+2026-03-09 16:15:01,093 [INFO] uvicorn.error:76 - shutdown() - Application shutdown complete.
+2026-03-09 16:15:01,125 [INFO] uvicorn.error:102 - _serve() - Finished server process [19500]
+2026-03-09 16:15:08,484 [INFO] uvicorn.error:92 - _serve() - Started server process [13452]
+2026-03-09 16:15:08,484 [INFO] uvicorn.error:48 - startup() - Waiting for application startup.
+2026-03-09 16:15:08,489 [INFO] app.main:43 - lifespan() - Starting AI Code Analyzer Agent v1.0.0
+2026-03-09 16:15:08,791 [INFO] database.db:35 - get_pool() - PostgreSQL connection pool created.
+2026-03-09 16:15:08,948 [INFO] database.db:312 - init_db() - Database schema initialised.
+2026-03-09 16:15:08,949 [INFO] app.main:45 - lifespan() - Database schema ready.
+2026-03-09 16:15:08,949 [INFO] utils.deepseek_local_client:111 - __init__() - LLMClient ready — provider=ollama  model=deepseek-coder:1.3b  endpoint=http://localhost:11434/v1
+2026-03-09 16:15:09,912 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+2026-03-09 16:15:09,914 [INFO] app.main:50 - lifespan() - LLM endpoint reachable ✓  provider=ollama  model=deepseek-coder:1.3b
+2026-03-09 16:15:09,915 [INFO] uvicorn.error:62 - startup() - Application startup complete.
+2026-03-09 16:27:47,652 [INFO] uvicorn.error:272 - shutdown() - Shutting down
+2026-03-09 16:27:47,782 [INFO] uvicorn.error:67 - shutdown() - Waiting for application shutdown.
+2026-03-09 16:27:47,804 [INFO] database.db:50 - close_pool() - PostgreSQL connection pool closed.
+2026-03-09 16:27:47,833 [INFO] app.main:67 - lifespan() - Shutdown complete.
+2026-03-09 16:27:47,838 [INFO] uvicorn.error:76 - shutdown() - Application shutdown complete.
+2026-03-09 16:27:47,841 [INFO] uvicorn.error:102 - _serve() - Finished server process [13452]
+2026-03-09 16:27:57,524 [INFO] uvicorn.error:92 - _serve() - Started server process [15200]
+2026-03-09 16:27:57,525 [INFO] uvicorn.error:48 - startup() - Waiting for application startup.
+2026-03-09 16:27:57,526 [INFO] app.main:43 - lifespan() - Starting AI Code Analyzer Agent v1.0.0
+2026-03-09 16:27:57,721 [INFO] database.db:35 - get_pool() - PostgreSQL connection pool created.
+2026-03-09 16:27:58,030 [INFO] database.db:312 - init_db() - Database schema initialised.
+2026-03-09 16:27:58,030 [INFO] app.main:45 - lifespan() - Database schema ready.
+2026-03-09 16:27:58,031 [INFO] utils.deepseek_local_client:111 - __init__() - LLMClient ready — provider=ollama  model=deepseek-coder:1.3b  endpoint=http://localhost:11434/v1
+2026-03-09 16:27:59,077 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+2026-03-09 16:27:59,081 [INFO] app.main:50 - lifespan() - LLM endpoint reachable ✓  provider=ollama  model=deepseek-coder:1.3b
+2026-03-09 16:27:59,081 [INFO] uvicorn.error:62 - startup() - Application startup complete.
+2026-03-09 16:28:01,781 [INFO] uvicorn.access:483 - send() - 127.0.0.1:63646 - "GET / HTTP/1.1" 200
+2026-03-09 16:28:02,133 [INFO] uvicorn.access:483 - send() - 127.0.0.1:63646 - "GET /favicon.ico HTTP/1.1" 404
+2026-03-09 16:28:08,713 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+2026-03-09 16:28:08,715 [INFO] uvicorn.access:483 - send() - 127.0.0.1:58306 - "GET /health HTTP/1.1" 200
+2026-03-09 16:28:53,596 [INFO] uvicorn.access:483 - send() - 127.0.0.1:64014 - "GET /docs HTTP/1.1" 200
+2026-03-09 16:28:54,088 [INFO] uvicorn.access:483 - send() - 127.0.0.1:64014 - "GET /openapi.json HTTP/1.1" 200
+2026-03-09 16:29:17,458 [INFO] app.main:220 - manual_analyze() - Manual analysis triggered for soumyajit4419/Portfolio PR #58
+2026-03-09 16:29:17,460 [INFO] uvicorn.access:483 - send() - 127.0.0.1:56577 - "POST /analyze?owner=soumyajit4419&repo=Portfolio&pr_number=58 HTTP/1.1" 200
+2026-03-09 16:29:18,069 [INFO] graph.review_graph:417 - get_checkpointer() - LangGraph checkpointer: Using PostgreSQL (persistent).
+2026-03-09 16:29:18,128 [INFO] graph.review_graph:432 - get_review_graph() - LangGraph review workflow compiled.
+2026-03-09 16:29:18,396 [INFO] graph.review_graph:90 - orchestrator_node() - 🚀 Starting analysis for PR #58 in soumyajit4419/Portfolio
+2026-03-09 16:29:19,652 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/pulls/58 "HTTP/1.1 200 OK"
+2026-03-09 16:29:20,074 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/pulls/58/files?per_page=100&page=1 "HTTP/1.1 200 OK"
+2026-03-09 16:29:20,079 [INFO] services.github_service:95 - get_pr_files() - Fetched 19 changed files for PR #58 in soumyajit4419/Portfolio
+2026-03-09 16:29:20,427 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=public%2Findex.html&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 16:29:20,712 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/App.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 16:29:21,028 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2FApp.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 16:29:21,347 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2FAssets%2FProjects%2Fchatify.png&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 16:29:21,660 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2FAssets%2FResume_cv.pdf&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 16:29:21,967 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2FAssets%2FSoumyajit_Behera-BIT_MESRA.pdf&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 16:29:22,233 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/About/About.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 16:29:22,583 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FAbout%2FAbout.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 16:29:22,863 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/About/AboutCard.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 16:29:23,200 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FAbout%2FAboutCard.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 16:29:23,503 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FAbout%2FGithub.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 16:29:23,800 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FContacts%2Fcontact.jsx&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 16:29:24,071 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/Footer.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 16:29:24,418 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FFooter.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 16:29:24,700 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/Home/Home.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 16:29:25,014 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FHome%2FHome.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 16:29:25,284 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/Home/Type.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 16:29:25,726 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FHome%2FType.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 16:29:26,015 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/Navbar.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 16:29:26,407 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FNavbar.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 16:29:26,681 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/Projects/ProjectCards.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 16:29:27,001 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FProjects%2FProjectCards.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 16:29:27,264 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/Projects/Projects.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 16:29:27,602 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FProjects%2FProjects.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 16:29:27,877 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/Resume/ResumeNew.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 16:29:28,196 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FResume%2FResumeNew.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 16:29:28,504 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2Fskills%2FSkills.jsx&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 16:29:28,782 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/skills/Techstack.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 16:29:29,138 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2Fskills%2FTechstack.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 16:29:29,416 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/skills/Toolstack.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 16:29:29,723 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2Fskills%2FToolstack.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 16:29:29,725 [INFO] graph.review_graph:107 - context_builder_node() - Context built: 19 files for PR #58
+2026-03-09 16:29:30,052 [INFO] graph.review_graph:133 - memory_node() - Memory context loaded: 19 file paths
+2026-03-09 16:29:30,055 [INFO] graph.review_graph:157 - _run_agents_parallel() - Launching 5 agents in parallel for 19 files...
+2026-03-09 16:29:30,056 [INFO] graph.review_graph:184 - safe_run() - Agent starting: bug_detector
+2026-03-09 16:29:30,056 [INFO] agents.bug_detector:48 - analyze() - BugDetectorAgent initiating analysis for 19 files.
+2026-03-09 16:29:30,057 [INFO] agents.bug_detector:56 - analyze() - BugDetectorAgent analyzing file: public/index.html
+2026-03-09 16:29:30,059 [INFO] graph.review_graph:184 - safe_run() - Agent starting: rules_checker
+2026-03-09 16:29:30,062 [INFO] graph.review_graph:184 - safe_run() - Agent starting: git_history_agent
+2026-03-09 16:29:30,065 [INFO] graph.review_graph:184 - safe_run() - Agent starting: past_pr_agent
+2026-03-09 16:29:30,065 [INFO] graph.review_graph:187 - safe_run() - Agent complete: past_pr_agent
+2026-03-09 16:29:30,066 [INFO] graph.review_graph:184 - safe_run() - Agent starting: comment_verifier
+2026-03-09 16:40:02,942 [INFO] httpx:1740 - _send_single_request() - HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-09 17:07:59,421 [INFO] uvicorn.error:272 - shutdown() - Shutting down
+2026-03-09 17:07:59,648 [INFO] uvicorn.error:102 - _serve() - Finished server process [15200]
+2026-03-09 17:08:01,063 [INFO] uvicorn.error:94 - main() - ASGI 'lifespan' protocol appears unsupported.
+2026-03-09 17:08:19,098 [INFO] uvicorn.error:92 - _serve() - Started server process [10028]
+2026-03-09 17:08:19,101 [INFO] uvicorn.error:48 - startup() - Waiting for application startup.
+2026-03-09 17:08:19,102 [INFO] app.main:43 - lifespan() - Starting AI Code Analyzer Agent v1.0.0
+2026-03-09 17:08:19,398 [INFO] database.db:35 - get_pool() - PostgreSQL connection pool created.
+2026-03-09 17:08:19,652 [INFO] database.db:312 - init_db() - Database schema initialised.
+2026-03-09 17:08:19,653 [INFO] app.main:45 - lifespan() - Database schema ready.
+2026-03-09 17:08:19,653 [INFO] utils.deepseek_local_client:111 - __init__() - LLMClient ready — provider=ollama  model=deepseek-coder:1.3b  endpoint=http://localhost:11434/v1
+2026-03-09 17:08:20,863 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+2026-03-09 17:08:20,866 [INFO] app.main:50 - lifespan() - LLM endpoint reachable ✓  provider=ollama  model=deepseek-coder:1.3b
+2026-03-09 17:08:20,866 [INFO] uvicorn.error:62 - startup() - Application startup complete.
+2026-03-09 17:08:37,930 [INFO] app.main:220 - manual_analyze() - Manual analysis triggered for soumyajit4419/Portfolio PR #58
+2026-03-09 17:08:37,949 [INFO] uvicorn.access:483 - send() - 127.0.0.1:52106 - "POST /analyze?owner=soumyajit4419&repo=Portfolio&pr_number=58 HTTP/1.1" 200
+2026-03-09 17:08:38,382 [INFO] graph.review_graph:417 - get_checkpointer() - LangGraph checkpointer: Using PostgreSQL (persistent).
+2026-03-09 17:08:38,423 [INFO] graph.review_graph:432 - get_review_graph() - LangGraph review workflow compiled.
+2026-03-09 17:08:38,644 [INFO] graph.review_graph:90 - orchestrator_node() - 🚀 Starting analysis for PR #58 in soumyajit4419/Portfolio
+2026-03-09 17:08:40,925 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/pulls/58 "HTTP/1.1 200 OK"
+2026-03-09 17:08:41,308 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/pulls/58/files?per_page=100&page=1 "HTTP/1.1 200 OK"
+2026-03-09 17:08:41,312 [INFO] services.github_service:95 - get_pr_files() - Fetched 19 changed files for PR #58 in soumyajit4419/Portfolio
+2026-03-09 17:08:42,068 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=public%2Findex.html&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:08:42,332 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/App.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 17:08:42,700 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2FApp.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:08:43,075 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2FAssets%2FProjects%2Fchatify.png&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:08:43,944 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2FAssets%2FResume_cv.pdf&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:08:44,260 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2FAssets%2FSoumyajit_Behera-BIT_MESRA.pdf&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:08:44,561 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/About/About.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 17:08:44,927 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FAbout%2FAbout.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:08:45,190 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/About/AboutCard.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 17:08:45,528 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FAbout%2FAboutCard.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:08:45,854 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FAbout%2FGithub.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:08:46,212 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FContacts%2Fcontact.jsx&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:08:46,522 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/Footer.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 17:08:46,894 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FFooter.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:08:47,193 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/Home/Home.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 17:08:47,562 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FHome%2FHome.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:08:47,835 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/Home/Type.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 17:08:48,180 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FHome%2FType.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:08:48,461 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/Navbar.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 17:08:48,886 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FNavbar.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:08:49,165 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/Projects/ProjectCards.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 17:08:49,506 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FProjects%2FProjectCards.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:08:50,245 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/Projects/Projects.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 17:08:50,730 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FProjects%2FProjects.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:08:51,013 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/Resume/ResumeNew.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 17:08:51,384 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FResume%2FResumeNew.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:08:51,730 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2Fskills%2FSkills.jsx&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:08:51,995 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/skills/Techstack.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 17:08:52,342 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2Fskills%2FTechstack.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:08:52,640 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/skills/Toolstack.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 17:08:52,993 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2Fskills%2FToolstack.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:08:52,996 [INFO] graph.review_graph:107 - context_builder_node() - Context built: 19 files for PR #58
+2026-03-09 17:08:53,379 [INFO] graph.review_graph:133 - memory_node() - Memory context loaded: 19 file paths
+2026-03-09 17:08:53,382 [INFO] graph.review_graph:157 - _run_agents_parallel() - Launching 5 agents in parallel for 19 files...
+2026-03-09 17:08:53,383 [INFO] graph.review_graph:184 - safe_run() - Agent starting: bug_detector
+2026-03-09 17:08:53,384 [INFO] agents.bug_detector:48 - analyze() - BugDetectorAgent initiating analysis for 19 files.
+2026-03-09 17:08:53,384 [INFO] agents.bug_detector:56 - analyze() - BugDetectorAgent analyzing file: public/index.html
+2026-03-09 17:08:53,387 [INFO] graph.review_graph:184 - safe_run() - Agent starting: rules_checker
+2026-03-09 17:08:53,390 [INFO] graph.review_graph:184 - safe_run() - Agent starting: git_history_agent
+2026-03-09 17:08:53,393 [INFO] graph.review_graph:184 - safe_run() - Agent starting: past_pr_agent
+2026-03-09 17:08:53,394 [INFO] graph.review_graph:187 - safe_run() - Agent complete: past_pr_agent
+2026-03-09 17:08:53,394 [INFO] graph.review_graph:184 - safe_run() - Agent starting: comment_verifier
+2026-03-09 17:20:16,560 [INFO] uvicorn.error:272 - shutdown() - Shutting down
+2026-03-09 17:20:16,810 [INFO] uvicorn.error:314 - _wait_tasks_to_complete() - Waiting for background tasks to complete. (CTRL+C to force quit)
+2026-03-09 17:21:04,457 [INFO] httpx:1740 - _send_single_request() - HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-09 17:21:04,758 [INFO] agents.bug_detector:60 - analyze() - BugDetectorAgent received results for: public/index.html
+2026-03-09 17:21:04,762 [INFO] agents.bug_detector:56 - analyze() - BugDetectorAgent analyzing file: src/App.js
+2026-03-09 17:31:54,354 [INFO] uvicorn.error:102 - _serve() - Finished server process [10028]
+2026-03-09 17:31:54,705 [INFO] uvicorn.error:94 - main() - ASGI 'lifespan' protocol appears unsupported.
+2026-03-09 17:36:03,252 [INFO] uvicorn.error:92 - _serve() - Started server process [2964]
+2026-03-09 17:36:03,262 [INFO] uvicorn.error:48 - startup() - Waiting for application startup.
+2026-03-09 17:36:03,263 [INFO] app.main:43 - lifespan() - Starting AI Code Analyzer Agent v1.0.0
+2026-03-09 17:36:03,437 [INFO] database.db:35 - get_pool() - PostgreSQL connection pool created.
+2026-03-09 17:36:03,700 [INFO] database.db:312 - init_db() - Database schema initialised.
+2026-03-09 17:36:03,700 [INFO] app.main:45 - lifespan() - Database schema ready.
+2026-03-09 17:36:03,701 [INFO] utils.deepseek_local_client:115 - __init__() - LLMClient ready — provider=ollama  model=deepseek-coder:1.3b  endpoint=http://localhost:11434/v1
+2026-03-09 17:36:04,742 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+2026-03-09 17:36:04,745 [INFO] app.main:50 - lifespan() - LLM endpoint reachable ✓  provider=ollama  model=deepseek-coder:1.3b
+2026-03-09 17:36:04,746 [INFO] uvicorn.error:62 - startup() - Application startup complete.
+2026-03-09 17:36:25,628 [INFO] uvicorn.error:272 - shutdown() - Shutting down
+2026-03-09 17:36:25,737 [INFO] uvicorn.error:67 - shutdown() - Waiting for application shutdown.
+2026-03-09 17:36:25,749 [INFO] database.db:50 - close_pool() - PostgreSQL connection pool closed.
+2026-03-09 17:36:25,751 [INFO] app.main:67 - lifespan() - Shutdown complete.
+2026-03-09 17:36:25,753 [INFO] uvicorn.error:76 - shutdown() - Application shutdown complete.
+2026-03-09 17:36:25,753 [INFO] uvicorn.error:102 - _serve() - Finished server process [2964]
+2026-03-09 17:36:29,565 [INFO] uvicorn.error:92 - _serve() - Started server process [12200]
+2026-03-09 17:36:29,566 [INFO] uvicorn.error:48 - startup() - Waiting for application startup.
+2026-03-09 17:36:29,567 [INFO] app.main:43 - lifespan() - Starting AI Code Analyzer Agent v1.0.0
+2026-03-09 17:36:29,717 [INFO] database.db:35 - get_pool() - PostgreSQL connection pool created.
+2026-03-09 17:36:29,777 [INFO] database.db:312 - init_db() - Database schema initialised.
+2026-03-09 17:36:29,777 [INFO] app.main:45 - lifespan() - Database schema ready.
+2026-03-09 17:36:29,777 [INFO] utils.deepseek_local_client:115 - __init__() - LLMClient ready — provider=ollama  model=deepseek-coder:1.3b  endpoint=http://localhost:11434/v1
+2026-03-09 17:36:30,589 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+2026-03-09 17:36:30,592 [INFO] app.main:50 - lifespan() - LLM endpoint reachable ✓  provider=ollama  model=deepseek-coder:1.3b
+2026-03-09 17:36:30,592 [INFO] uvicorn.error:62 - startup() - Application startup complete.
+2026-03-09 17:36:55,187 [INFO] uvicorn.error:272 - shutdown() - Shutting down
+2026-03-09 17:36:55,296 [INFO] uvicorn.error:67 - shutdown() - Waiting for application shutdown.
+2026-03-09 17:36:55,311 [INFO] database.db:50 - close_pool() - PostgreSQL connection pool closed.
+2026-03-09 17:36:55,313 [INFO] app.main:67 - lifespan() - Shutdown complete.
+2026-03-09 17:36:55,314 [INFO] uvicorn.error:76 - shutdown() - Application shutdown complete.
+2026-03-09 17:36:55,314 [INFO] uvicorn.error:102 - _serve() - Finished server process [12200]
+2026-03-09 17:36:58,441 [INFO] uvicorn.error:92 - _serve() - Started server process [6872]
+2026-03-09 17:36:58,441 [INFO] uvicorn.error:48 - startup() - Waiting for application startup.
+2026-03-09 17:36:58,442 [INFO] app.main:44 - lifespan() - Starting AI Code Analyzer Agent v1.0.0
+2026-03-09 17:36:58,586 [INFO] database.db:35 - get_pool() - PostgreSQL connection pool created.
+2026-03-09 17:36:58,738 [INFO] database.db:312 - init_db() - Database schema initialised.
+2026-03-09 17:36:58,738 [INFO] app.main:46 - lifespan() - Database schema ready.
+2026-03-09 17:36:58,739 [INFO] utils.deepseek_local_client:115 - __init__() - LLMClient ready — provider=ollama  model=deepseek-coder:1.3b  endpoint=http://localhost:11434/v1
+2026-03-09 17:36:59,437 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+2026-03-09 17:36:59,439 [INFO] app.main:51 - lifespan() - LLM endpoint reachable ✓  provider=ollama  model=deepseek-coder:1.3b
+2026-03-09 17:36:59,440 [INFO] uvicorn.error:62 - startup() - Application startup complete.
+2026-03-09 17:37:37,860 [INFO] uvicorn.error:272 - shutdown() - Shutting down
+2026-03-09 17:37:37,970 [INFO] uvicorn.error:67 - shutdown() - Waiting for application shutdown.
+2026-03-09 17:37:38,084 [INFO] database.db:50 - close_pool() - PostgreSQL connection pool closed.
+2026-03-09 17:37:38,085 [INFO] app.main:68 - lifespan() - Shutdown complete.
+2026-03-09 17:37:38,086 [INFO] uvicorn.error:76 - shutdown() - Application shutdown complete.
+2026-03-09 17:37:38,086 [INFO] uvicorn.error:102 - _serve() - Finished server process [6872]
+2026-03-09 17:37:45,426 [INFO] uvicorn.error:92 - _serve() - Started server process [21860]
+2026-03-09 17:37:45,427 [INFO] uvicorn.error:48 - startup() - Waiting for application startup.
+2026-03-09 17:37:45,428 [INFO] app.main:44 - lifespan() - Starting AI Code Analyzer Agent v1.0.0
+2026-03-09 17:37:45,624 [INFO] database.db:35 - get_pool() - PostgreSQL connection pool created.
+2026-03-09 17:37:45,680 [INFO] database.db:312 - init_db() - Database schema initialised.
+2026-03-09 17:37:45,681 [INFO] app.main:46 - lifespan() - Database schema ready.
+2026-03-09 17:37:45,681 [INFO] utils.deepseek_local_client:115 - __init__() - LLMClient ready — provider=ollama  model=deepseek-coder:1.3b  endpoint=http://localhost:11434/v1
+2026-03-09 17:37:46,491 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+2026-03-09 17:37:46,493 [INFO] app.main:51 - lifespan() - LLM endpoint reachable ✓  provider=ollama  model=deepseek-coder:1.3b
+2026-03-09 17:37:46,494 [INFO] uvicorn.error:62 - startup() - Application startup complete.
+2026-03-09 17:37:50,589 [INFO] app.main:221 - manual_analyze() - Manual analysis triggered for soumyajit4419/Portfolio PR #58
+2026-03-09 17:37:50,590 [INFO] uvicorn.access:483 - send() - 127.0.0.1:62898 - "POST /analyze?owner=soumyajit4419&repo=Portfolio&pr_number=58 HTTP/1.1" 200
+2026-03-09 17:37:50,845 [INFO] graph.review_graph:417 - get_checkpointer() - LangGraph checkpointer: Using PostgreSQL (persistent).
+2026-03-09 17:37:50,882 [INFO] graph.review_graph:432 - get_review_graph() - LangGraph review workflow compiled.
+2026-03-09 17:37:51,080 [INFO] graph.review_graph:90 - orchestrator_node() - 🚀 Starting analysis for PR #58 in soumyajit4419/Portfolio
+2026-03-09 17:37:52,263 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/pulls/58 "HTTP/1.1 200 OK"
+2026-03-09 17:37:52,718 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/pulls/58/files?per_page=100&page=1 "HTTP/1.1 200 OK"
+2026-03-09 17:37:52,722 [INFO] services.github_service:95 - get_pr_files() - Fetched 19 changed files for PR #58 in soumyajit4419/Portfolio
+2026-03-09 17:37:53,095 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=public%2Findex.html&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:37:53,405 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/App.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 17:37:53,748 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2FApp.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:37:54,115 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2FAssets%2FProjects%2Fchatify.png&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:37:54,455 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2FAssets%2FResume_cv.pdf&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:37:54,797 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2FAssets%2FSoumyajit_Behera-BIT_MESRA.pdf&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:37:55,093 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/About/About.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 17:37:55,471 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FAbout%2FAbout.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:37:55,769 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/About/AboutCard.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 17:37:56,158 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FAbout%2FAboutCard.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:37:56,487 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FAbout%2FGithub.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:37:56,806 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FContacts%2Fcontact.jsx&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:37:57,101 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/Footer.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 17:37:57,489 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FFooter.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:37:57,800 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/Home/Home.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 17:37:58,145 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FHome%2FHome.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:37:58,429 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/Home/Type.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 17:37:58,788 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FHome%2FType.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:37:59,096 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/Navbar.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 17:37:59,479 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FNavbar.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:37:59,736 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/Projects/ProjectCards.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 17:38:00,108 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FProjects%2FProjectCards.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:38:00,378 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/Projects/Projects.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 17:38:00,729 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FProjects%2FProjects.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:38:01,020 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/Resume/ResumeNew.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 17:38:01,393 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2FResume%2FResumeNew.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:38:01,709 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2Fskills%2FSkills.jsx&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:38:02,014 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/skills/Techstack.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 17:38:02,344 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2Fskills%2FTechstack.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:38:02,634 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/contents/src/components/skills/Toolstack.js?ref=26b0d0ab7c7a8ae89cb0b522b828812a5f9b4b30 "HTTP/1.1 200 OK"
+2026-03-09 17:38:02,953 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/soumyajit4419/Portfolio/commits?path=src%2Fcomponents%2Fskills%2FToolstack.js&per_page=10 "HTTP/1.1 200 OK"
+2026-03-09 17:38:02,955 [INFO] graph.review_graph:107 - context_builder_node() - Context built: 19 files for PR #58
+2026-03-09 17:38:03,176 [INFO] graph.review_graph:133 - memory_node() - Memory context loaded: 19 file paths
+2026-03-09 17:38:03,178 [INFO] graph.review_graph:157 - _run_agents_parallel() - Launching 5 agents in parallel for 19 files...
+2026-03-09 17:38:03,179 [INFO] graph.review_graph:184 - safe_run() - Agent starting: bug_detector
+2026-03-09 17:38:03,180 [INFO] agents.bug_detector:49 - analyze() - BugDetectorAgent initiating parallel analysis for 19 files.
+2026-03-09 17:38:03,180 [INFO] graph.review_graph:184 - safe_run() - Agent starting: rules_checker
+2026-03-09 17:38:03,181 [INFO] graph.review_graph:184 - safe_run() - Agent starting: git_history_agent
+2026-03-09 17:38:03,181 [INFO] graph.review_graph:184 - safe_run() - Agent starting: past_pr_agent
+2026-03-09 17:38:03,181 [INFO] graph.review_graph:187 - safe_run() - Agent complete: past_pr_agent
+2026-03-09 17:38:03,182 [INFO] graph.review_graph:184 - safe_run() - Agent starting: comment_verifier
+2026-03-09 17:38:03,183 [INFO] agents.bug_detector:57 - analyze_file() - BugDetectorAgent analyzing file: public/index.html
+2026-03-09 17:38:03,186 [INFO] agents.bug_detector:57 - analyze_file() - BugDetectorAgent analyzing file: src/App.js
+2026-03-09 17:38:03,188 [INFO] agents.bug_detector:57 - analyze_file() - BugDetectorAgent analyzing file: src/Assets/Projects/chatify.png
+2026-03-09 17:38:03,191 [INFO] agents.bug_detector:57 - analyze_file() - BugDetectorAgent analyzing file: src/Assets/Resume_cv.pdf
+2026-03-09 17:38:03,192 [DEBUG] agents.bug_detector:54 - analyze_file() - BugDetectorAgent skipping removed file: src/Assets/Soumyajit_Behera-BIT_MESRA.pdf
+2026-03-09 17:38:03,192 [INFO] agents.bug_detector:57 - analyze_file() - BugDetectorAgent analyzing file: src/components/About/About.js
+2026-03-09 17:38:03,192 [INFO] agents.bug_detector:57 - analyze_file() - BugDetectorAgent analyzing file: src/components/About/AboutCard.js
+2026-03-09 17:38:03,193 [DEBUG] agents.bug_detector:54 - analyze_file() - BugDetectorAgent skipping removed file: src/components/About/Github.js
+2026-03-09 17:38:03,193 [INFO] agents.bug_detector:57 - analyze_file() - BugDetectorAgent analyzing file: src/components/Contacts/contact.jsx
+2026-03-09 17:38:03,194 [INFO] agents.bug_detector:57 - analyze_file() - BugDetectorAgent analyzing file: src/components/Footer.js
+2026-03-09 17:38:03,195 [INFO] agents.bug_detector:57 - analyze_file() - BugDetectorAgent analyzing file: src/components/Home/Home.js
+2026-03-09 17:38:03,196 [INFO] agents.bug_detector:57 - analyze_file() - BugDetectorAgent analyzing file: src/components/Home/Type.js
+2026-03-09 17:38:03,197 [INFO] agents.bug_detector:57 - analyze_file() - BugDetectorAgent analyzing file: src/components/Navbar.js
+2026-03-09 17:38:03,198 [INFO] agents.bug_detector:57 - analyze_file() - BugDetectorAgent analyzing file: src/components/Projects/ProjectCards.js
+2026-03-09 17:38:03,198 [INFO] agents.bug_detector:57 - analyze_file() - BugDetectorAgent analyzing file: src/components/Projects/Projects.js
+2026-03-09 17:38:03,199 [INFO] agents.bug_detector:57 - analyze_file() - BugDetectorAgent analyzing file: src/components/Resume/ResumeNew.js
+2026-03-09 17:38:03,199 [INFO] agents.bug_detector:57 - analyze_file() - BugDetectorAgent analyzing file: src/components/skills/Skills.jsx
+2026-03-09 17:38:03,200 [INFO] agents.bug_detector:57 - analyze_file() - BugDetectorAgent analyzing file: src/components/skills/Techstack.js
+2026-03-09 17:38:03,201 [INFO] agents.bug_detector:57 - analyze_file() - BugDetectorAgent analyzing file: src/components/skills/Toolstack.js
+2026-03-09 17:41:33,589 [INFO] httpx:1740 - _send_single_request() - HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-09 17:41:33,982 [INFO] agents.bug_detector:61 - analyze_file() - BugDetectorAgent received results for: src/App.js
+2026-03-09 17:48:04,852 [INFO] uvicorn.access:483 - send() - 127.0.0.1:58701 - "GET /reports?limit=5 HTTP/1.1" 200
+2026-03-09 17:48:04,922 [INFO] uvicorn.access:483 - send() - 127.0.0.1:50391 - "GET /stats HTTP/1.1" 200
+2026-03-09 17:49:55,188 [INFO] uvicorn.access:483 - send() - 127.0.0.1:50791 - "GET /stats HTTP/1.1" 200
+2026-03-09 17:50:23,408 [INFO] uvicorn.access:483 - send() - 127.0.0.1:63856 - "GET /reports?limit=50 HTTP/1.1" 200
+2026-03-09 17:51:40,407 [INFO] httpx:1740 - _send_single_request() - HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-09 17:51:40,712 [INFO] agents.bug_detector:61 - analyze_file() - BugDetectorAgent received results for: public/index.html
+2026-03-09 17:54:19,011 [INFO] httpx:1740 - _send_single_request() - HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-09 17:54:19,440 [INFO] agents.bug_detector:61 - analyze_file() - BugDetectorAgent received results for: src/Assets/Projects/chatify.png
+2026-03-09 17:55:25,189 [INFO] httpx:1740 - _send_single_request() - HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-09 17:55:25,668 [INFO] agents.bug_detector:61 - analyze_file() - BugDetectorAgent received results for: src/Assets/Resume_cv.pdf
+2026-03-09 17:57:52,214 [INFO] httpx:1740 - _send_single_request() - HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-09 17:57:52,631 [INFO] agents.bug_detector:61 - analyze_file() - BugDetectorAgent received results for: src/components/About/About.js
+2026-03-09 18:07:27,936 [INFO] httpx:1740 - _send_single_request() - HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-09 18:07:30,003 [INFO] agents.bug_detector:61 - analyze_file() - BugDetectorAgent received results for: src/components/About/AboutCard.js
+2026-03-09 18:18:18,627 [INFO] httpx:1740 - _send_single_request() - HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-09 18:18:19,277 [INFO] agents.bug_detector:61 - analyze_file() - BugDetectorAgent received results for: src/components/Contacts/contact.jsx
+2026-03-09 18:23:04,401 [INFO] uvicorn.error:272 - shutdown() - Shutting down
+2026-03-09 18:23:04,578 [INFO] uvicorn.error:314 - _wait_tasks_to_complete() - Waiting for background tasks to complete. (CTRL+C to force quit)
+2026-03-09 18:24:37,895 [INFO] httpx:1740 - _send_single_request() - HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-09 18:24:38,293 [INFO] agents.bug_detector:61 - analyze_file() - BugDetectorAgent received results for: src/components/Footer.js
+2026-03-09 18:27:11,200 [INFO] httpx:1740 - _send_single_request() - HTTP Request: POST http://localhost:11434/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-09 18:27:11,303 [INFO] agents.bug_detector:61 - analyze_file() - BugDetectorAgent received results for: src/components/Home/Home.js
+2026-03-09 18:28:03,297 [ERROR] graph.review_graph:190 - safe_run() - Agent 'bug_detector' timed out after 3000s
+2026-03-09 18:28:03,302 [ERROR] graph.review_graph:190 - safe_run() - Agent 'rules_checker' timed out after 3000s
+2026-03-09 18:28:03,303 [ERROR] graph.review_graph:190 - safe_run() - Agent 'git_history_agent' timed out after 3000s
+2026-03-09 18:28:03,305 [ERROR] graph.review_graph:190 - safe_run() - Agent 'comment_verifier' timed out after 3000s
+2026-03-09 18:28:03,314 [INFO] graph.review_graph:206 - _run_agents_parallel() - Agents done — bugs:0 rules:0 history:0 past:0 docs:0
+2026-03-09 18:28:03,981 [INFO] graph.review_graph:251 - aggregator_node() - Aggregated 0 findings (H=0 M=0 L=0)
+2026-03-09 18:28:04,075 [INFO] graph.review_graph:306 - confidence_scorer_node() - Confidence scoring: No findings detected to score.
+2026-03-09 18:28:06,189 [INFO] httpx:1740 - _send_single_request() - HTTP Request: POST https://api.github.com/repos/soumyajit4419/Portfolio/issues/58/comments "HTTP/1.1 201 Created"
+2026-03-09 18:28:06,194 [INFO] services.github_service:168 - post_pr_comment() - Posted review comment #4023574705 on PR #58
+2026-03-09 18:28:06,468 [INFO] services.review_poster:84 - post_review() - Review posted for PR #58: 0 findings (H=0 M=0 L=0)
+2026-03-09 18:28:06,470 [INFO] graph.review_graph:347 - output_node() - Analysis complete: 0 findings posted as comment #4023574705
+2026-03-09 18:28:06,631 [INFO] app.main:134 - run_analysis_background() - Analysis for soumyajit4419/Portfolio PR #58 complete in 3016.0s — Analysis complete: 0 findings posted as comment #4023574705
+2026-03-09 18:28:06,681 [INFO] uvicorn.error:67 - shutdown() - Waiting for application shutdown.
+2026-03-09 18:28:06,698 [INFO] database.db:50 - close_pool() - PostgreSQL connection pool closed.
+2026-03-09 18:28:06,708 [INFO] graph.review_graph:480 - close_checkpointer_pool() - LangGraph checkpointer pool closed.
+2026-03-09 18:28:06,712 [INFO] app.main:68 - lifespan() - Shutdown complete.
+2026-03-09 18:28:06,742 [INFO] uvicorn.error:76 - shutdown() - Application shutdown complete.
+2026-03-09 18:28:06,749 [INFO] uvicorn.error:102 - _serve() - Finished server process [21860]
+2026-03-09 18:28:14,977 [INFO] uvicorn.error:92 - _serve() - Started server process [25048]
+2026-03-09 18:28:14,977 [INFO] uvicorn.error:48 - startup() - Waiting for application startup.
+2026-03-09 18:28:14,978 [INFO] app.main:44 - lifespan() - Starting AI Code Analyzer Agent v1.0.0
+2026-03-09 18:28:15,194 [INFO] database.db:35 - get_pool() - PostgreSQL connection pool created.
+2026-03-09 18:28:15,418 [INFO] database.db:312 - init_db() - Database schema initialised.
+2026-03-09 18:28:15,419 [INFO] app.main:46 - lifespan() - Database schema ready.
+2026-03-09 18:28:15,420 [INFO] utils.deepseek_local_client:115 - __init__() - LLMClient ready — provider=ollama  model=deepseek-coder:1.3b  endpoint=http://localhost:11434/v1
+2026-03-09 18:28:16,821 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+2026-03-09 18:28:16,944 [INFO] app.main:51 - lifespan() - LLM endpoint reachable ✓  provider=ollama  model=deepseek-coder:1.3b
+2026-03-09 18:28:16,944 [INFO] uvicorn.error:62 - startup() - Application startup complete.
+2026-03-09 18:28:40,470 [INFO] uvicorn.error:272 - shutdown() - Shutting down
+2026-03-09 18:28:40,580 [INFO] uvicorn.error:67 - shutdown() - Waiting for application shutdown.
+2026-03-09 18:28:40,591 [INFO] database.db:50 - close_pool() - PostgreSQL connection pool closed.
+2026-03-09 18:28:40,594 [INFO] app.main:68 - lifespan() - Shutdown complete.
+2026-03-09 18:28:40,595 [INFO] uvicorn.error:76 - shutdown() - Application shutdown complete.
+2026-03-09 18:28:40,595 [INFO] uvicorn.error:102 - _serve() - Finished server process [25048]
+2026-03-10 10:48:30,504 [INFO] uvicorn.error:92 - _serve() - Started server process [5628]
+2026-03-10 10:48:30,506 [INFO] uvicorn.error:48 - startup() - Waiting for application startup.
+2026-03-10 10:48:30,507 [INFO] app.main:44 - lifespan() - Starting AI Code Analyzer Agent v1.0.0
+2026-03-10 10:48:31,235 [INFO] database.db:35 - get_pool() - PostgreSQL connection pool created.
+2026-03-10 10:48:32,179 [INFO] database.db:312 - init_db() - Database schema initialised.
+2026-03-10 10:48:32,179 [INFO] app.main:46 - lifespan() - Database schema ready.
+2026-03-10 10:48:32,180 [INFO] utils.deepseek_local_client:115 - __init__() - LLMClient ready — provider=ollama  model=deepseek-coder:1.3b  endpoint=http://localhost:11434/v1
+2026-03-10 10:48:35,500 [WARNING] app.main:56 - lifespan() - ⚠️  Could not reach LLM endpoint at startup (provider=ollama). Ensure the model runner is started first.
+2026-03-10 10:48:35,503 [INFO] uvicorn.error:62 - startup() - Application startup complete.
+2026-03-10 10:49:56,224 [INFO] uvicorn.error:272 - shutdown() - Shutting down
+2026-03-10 10:49:56,334 [INFO] uvicorn.error:67 - shutdown() - Waiting for application shutdown.
+2026-03-10 10:49:56,363 [INFO] database.db:50 - close_pool() - PostgreSQL connection pool closed.
+2026-03-10 10:49:56,365 [INFO] app.main:68 - lifespan() - Shutdown complete.
+2026-03-10 10:49:56,367 [INFO] uvicorn.error:76 - shutdown() - Application shutdown complete.
+2026-03-10 10:49:56,369 [INFO] uvicorn.error:102 - _serve() - Finished server process [5628]
+2026-03-10 10:50:09,066 [INFO] uvicorn.error:92 - _serve() - Started server process [26212]
+2026-03-10 10:50:09,067 [INFO] uvicorn.error:48 - startup() - Waiting for application startup.
+2026-03-10 10:50:09,069 [INFO] app.main:44 - lifespan() - Starting AI Code Analyzer Agent v1.0.0
+2026-03-10 10:50:09,370 [INFO] database.db:35 - get_pool() - PostgreSQL connection pool created.
+2026-03-10 10:50:09,523 [INFO] database.db:312 - init_db() - Database schema initialised.
+2026-03-10 10:50:09,524 [INFO] app.main:46 - lifespan() - Database schema ready.
+2026-03-10 10:50:09,525 [INFO] utils.deepseek_local_client:115 - __init__() - LLMClient ready — provider=ollama  model=deepseek-coder:1.3b  endpoint=http://localhost:11434/v1
+2026-03-10 10:50:13,428 [WARNING] app.main:56 - lifespan() - ⚠️  Could not reach LLM endpoint at startup (provider=ollama). Ensure the model runner is started first.
+2026-03-10 10:50:13,433 [INFO] uvicorn.error:62 - startup() - Application startup complete.
+2026-03-10 10:50:13,687 [INFO] uvicorn.access:483 - send() - 127.0.0.1:55885 - "GET / HTTP/1.1" 200
+2026-03-10 10:50:13,896 [INFO] uvicorn.access:483 - send() - 127.0.0.1:55885 - "GET /favicon.ico HTTP/1.1" 404
+2026-03-10 10:50:31,275 [INFO] uvicorn.access:483 - send() - 127.0.0.1:50326 - "GET /health HTTP/1.1" 200
+2026-03-10 10:52:29,587 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+2026-03-10 10:52:29,593 [INFO] uvicorn.access:483 - send() - 127.0.0.1:60620 - "GET /health HTTP/1.1" 200
+2026-03-10 10:52:35,128 [INFO] uvicorn.error:272 - shutdown() - Shutting down
+2026-03-10 10:52:35,237 [INFO] uvicorn.error:67 - shutdown() - Waiting for application shutdown.
+2026-03-10 10:52:35,275 [INFO] database.db:50 - close_pool() - PostgreSQL connection pool closed.
+2026-03-10 10:52:35,280 [INFO] app.main:68 - lifespan() - Shutdown complete.
+2026-03-10 10:52:35,281 [INFO] uvicorn.error:76 - shutdown() - Application shutdown complete.
+2026-03-10 10:52:35,282 [INFO] uvicorn.error:102 - _serve() - Finished server process [26212]
+2026-03-10 10:53:04,102 [INFO] uvicorn.error:92 - _serve() - Started server process [17512]
+2026-03-10 10:53:04,114 [INFO] uvicorn.error:48 - startup() - Waiting for application startup.
+2026-03-10 10:53:04,116 [INFO] app.main:44 - lifespan() - Starting AI Code Analyzer Agent v1.0.0
+2026-03-10 10:53:04,502 [INFO] database.db:35 - get_pool() - PostgreSQL connection pool created.
+2026-03-10 10:53:04,833 [INFO] database.db:312 - init_db() - Database schema initialised.
+2026-03-10 10:53:04,834 [INFO] app.main:46 - lifespan() - Database schema ready.
+2026-03-10 10:53:04,835 [INFO] utils.deepseek_local_client:115 - __init__() - LLMClient ready — provider=ollama  model=deepseek-coder:1.3b  endpoint=http://127.0.0.1:11434/v1
+2026-03-10 10:53:06,354 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-03-10 10:53:06,360 [INFO] app.main:51 - lifespan() - LLM endpoint reachable ✓  provider=ollama  model=deepseek-coder:1.3b
+2026-03-10 10:53:06,362 [INFO] uvicorn.error:62 - startup() - Application startup complete.
+2026-03-10 10:53:09,310 [INFO] uvicorn.access:483 - send() - 127.0.0.1:64910 - "GET /reports?limit=5 HTTP/1.1" 200
+2026-03-10 10:53:09,411 [INFO] uvicorn.access:483 - send() - 127.0.0.1:64774 - "GET /stats HTTP/1.1" 200
+2026-03-10 10:54:51,220 [INFO] app.main:221 - manual_analyze() - Manual analysis triggered for avjinder/Minimal-Todo PR #178
+2026-03-10 10:54:51,227 [INFO] uvicorn.access:483 - send() - 127.0.0.1:63234 - "POST /analyze?owner=avjinder&repo=Minimal-Todo&pr_number=178 HTTP/1.1" 200
+2026-03-10 10:54:51,903 [INFO] graph.review_graph:417 - get_checkpointer() - LangGraph checkpointer: Using PostgreSQL (persistent).
+2026-03-10 10:54:52,150 [INFO] graph.review_graph:432 - get_review_graph() - LangGraph review workflow compiled.
+2026-03-10 10:54:52,572 [INFO] graph.review_graph:90 - orchestrator_node() - 🚀 Starting analysis for PR #178 in avjinder/Minimal-Todo
+2026-03-10 10:54:54,116 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/avjinder/Minimal-Todo/pulls/178 "HTTP/1.1 200 OK"
+2026-03-10 10:54:54,553 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/avjinder/Minimal-Todo/pulls/178/files?per_page=100&page=1 "HTTP/1.1 200 OK"
+2026-03-10 10:54:54,558 [INFO] services.github_service:95 - get_pr_files() - Fetched 2 changed files for PR #178 in avjinder/Minimal-Todo
+2026-03-10 10:54:54,963 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/avjinder/Minimal-Todo/commits?path=app%2Fapp.iml&per_page=10 "HTTP/1.1 200 OK"
+2026-03-10 10:54:54,971 [INFO] httpx:1740 - _send_single_request() - HTTP Request: GET https://api.github.com/repos/avjinder/Minimal-Todo/commits?path=app%2Fsrc%2Fmain%2Fres%2Flayout%2Ffragment_add_to_do.xml&per_page=10 "HTTP/1.1 200 OK"
+2026-03-10 10:54:54,983 [INFO] graph.review_graph:107 - context_builder_node() - Context built: 2 files for PR #178
+2026-03-10 10:54:55,321 [INFO] graph.review_graph:133 - memory_node() - Memory context loaded: 2 file paths
+2026-03-10 10:54:55,331 [INFO] graph.review_graph:157 - _run_agents_parallel() - Launching 5 agents in parallel for 2 files...
+2026-03-10 10:54:55,332 [INFO] graph.review_graph:184 - safe_run() - Agent starting: bug_detector
+2026-03-10 10:54:55,335 [INFO] agents.bug_detector:49 - analyze() - BugDetectorAgent initiating parallel analysis for 2 files.
+2026-03-10 10:54:55,338 [INFO] graph.review_graph:184 - safe_run() - Agent starting: rules_checker
+2026-03-10 10:54:55,340 [INFO] graph.review_graph:184 - safe_run() - Agent starting: git_history_agent
+2026-03-10 10:54:55,342 [INFO] graph.review_graph:184 - safe_run() - Agent starting: past_pr_agent
+2026-03-10 10:54:55,343 [INFO] graph.review_graph:187 - safe_run() - Agent complete: past_pr_agent
+2026-03-10 10:54:55,344 [INFO] graph.review_graph:184 - safe_run() - Agent starting: comment_verifier
+2026-03-10 10:54:55,346 [INFO] agents.bug_detector:57 - analyze_file() - BugDetectorAgent analyzing file: app/app.iml
+2026-03-10 10:54:55,353 [INFO] agents.bug_detector:57 - analyze_file() - BugDetectorAgent analyzing file: app/src/main/res/layout/fragment_add_to_do.xml
+2026-03-10 10:59:55,515 [ERROR] utils.deepseek_local_client:206 - _openai_chat() - LLM request timed out after 300s (provider=ollama model=deepseek-coder:1.3b)
+2026-03-10 11:01:52,198 [INFO] uvicorn.error:272 - shutdown() - Shutting down
+2026-03-10 11:01:52,334 [INFO] uvicorn.error:314 - _wait_tasks_to_complete() - Waiting for background tasks to complete. (CTRL+C to force quit)
+2026-03-10 11:01:52,668 [INFO] uvicorn.error:102 - _serve() - Finished server process [17512]
+2026-03-10 11:01:52,962 [INFO] uvicorn.error:94 - main() - ASGI 'lifespan' protocol appears unsupported.

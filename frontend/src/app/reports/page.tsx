@@ -17,7 +17,9 @@ export default function ReportsList() {
     useEffect(() => {
         async function fetchReports() {
             try {
-                const res = await fetch('http://127.0.0.1:8000/reports?limit=100');
+                const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000';
+                const res = await fetch(`${apiUrl}/reports?limit=100`);
+
                 const data = await res.json();
                 setReports(data.reports || []);
             } catch (err) {
